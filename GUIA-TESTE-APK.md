@@ -22,7 +22,7 @@ Dentro do app, a Parlia corre no endereço "localhost". O anti-robô (Turnstile)
 ## Parte B — Levar o APK para o celular
 
 O arquivo fica no computador em:
-C:\Users\HP 840 G1\parlia-app\saida\Parlia-1.0.3-codigo4-site-v92-teste.apk
+C:\Users\HP 840 G1\parlia-app\saida\Parlia-1.0.4-codigo5-site-v93-teste.apk
 
 1. Abra o Google Drive no computador (drive.google.com).
 2. Arraste o arquivo .apk para uma pasta sua do Drive.
@@ -50,7 +50,7 @@ O Android pergunta se pode instalar apps desta origem.
 
 1. A Parlia abre com a tela petróleo e o logotipo.
 2. Vá ao Perfil e role até ao fim.
-3. Deve aparecer: "Parlia v92 · …" e, por baixo, "App 1.0.3 (código 4) · feito do site v92".
+3. Deve aparecer: "Parlia v93 · …" e, por baixo, "App 1.0.4 (código 5) · feito do site v93".
 4. Vá a Conversar.
 5. A Lia fala (voz do celular).
 6. Toque no microfone.
@@ -60,6 +60,18 @@ O Android pergunta se pode instalar apps desta origem.
 10. Faça uma pausa de 2 ou 3 segundos e continue a falar: o microfone continua a ouvir, sem bip.
 11. Toque em ⏹: a frase inteira vai para a Lia.
 12. A Lia responde em voz alta.
+
+---
+
+## Parte G — Testes da versão 1.0.4 (nível e elogio)
+
+1. Perfil → Idiomas: francês em A1. Abra a Conversa livre: a Lia abre com uma saudação curta e UMA pergunta simples (frases de até 8 palavras), com a tradução por baixo.
+2. Converse um pouco: as respostas continuam curtas (no máximo 2 frases).
+3. Troque o francês para B2. Abra a Conversa livre: frases naturais, sem tradução por baixo (o 🌐 mostra-a).
+4. Ainda em B2, abra a Conversa guiada: frases naturais do nível (não de iniciante), sem tradução visível, sugestões 💭 do mesmo nível e voz à velocidade normal.
+5. Volte a A1 e abra a guiada: frases curtas, tradução visível e sugestões simples.
+6. Na conversa, diga uma frase certa: a Lia continua a conversa sem começar com «C'est juste ! Très bien !».
+7. Numa lição, responda certo: aparece «C'est juste ! Très bien !» com a tradução certa por baixo (ex.: «Certo! Muito bem!» ou «¡Correcto! ¡Muy bien!»).
 
 ---
 
@@ -73,7 +85,7 @@ O Android pergunta se pode instalar apps desta origem.
 6. Cancelar: durante a escuta, o link «✕ Cancelar esta frase» fica em cima, à esquerda, longe do ⏹. Toque nele: nada é enviado.
 7. Som: depois de terminar, a voz da Lia e o som de marimba voltam normais; o volume do telemóvel (música, notificações) fica como estava.
 8. Nível: com o francês em A1, abra a Conversa livre: a Lia deve abrir com uma saudação curta e UMA pergunta simples, e responder sempre com frases curtas.
-9. Se algo correr mal: Perfil → 5 toques em «Parlia v92» → código → «Copiar registro» → mande-me o texto. A secção «FALA» mostra o que aconteceu (início, pedaços, reinícios, fim e para onde foi o texto).
+9. Se algo correr mal: Perfil → 5 toques em «Parlia v93» → código → «Copiar registro» → mande-me o texto. A secção «FALA» mostra o que aconteceu (início, pedaços, reinícios, fim e para onde foi o texto).
 10. Se o app fechar a meio de uma frase, ao reabrir e entrar em Conversar a frase aparece na caixa de texto, com o aviso «A sua última frase foi recuperada».
 
 ---
@@ -98,7 +110,7 @@ O Android pergunta se pode instalar apps desta origem.
 2. O microfone não ouve: Configurações → Apps → Parlia → Permissões → Microfone → "Permitir durante o uso".
 3. Reconhecimento de voz em falta: instale (ou atualize) o app "Google" na Play Store.
 4. "A Lia não está disponível agora": confirme a Parte A (localhost no Turnstile).
-5. Diagnóstico: Perfil → 5 toques em "Parlia v92" → código → "Copiar registro" e mande-me o texto.
+5. Diagnóstico: Perfil → 5 toques em "Parlia v93" → código → "Copiar registro" e mande-me o texto.
 
 ---
 
