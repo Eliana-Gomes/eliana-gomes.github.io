@@ -918,7 +918,7 @@ function profileCard(id) {
   setTimeout(() => { s.classList.add('hide'); setTimeout(() => s.remove(), 400); }, 1000);
 })();
 // Versão do app (fim da tela Perfil). Atualizada sozinha a cada commit que mexe neste arquivo (hook .git/hooks/pre-commit).
-const APP_VERSION = 93, APP_DATE = '2026-11-22';
+const APP_VERSION = 94, APP_DATE = '2026-11-25';
 let currentLang = 'es', currentLangName = 'Spanish', currentLocale = 'es-ES';
 // Teste de nível: uma pergunta que pede o nome (6 idiomas) perde essa frase; sem outra pergunta, fica "De onde você é?".
 const NAME_Q = /what'?s your name|what is your name|c[oó]mo te llamas|c[oó]mo se llama|cu[aá]l es tu nombre|comment tu t[’']?\s?appelles|comment vous vous appelez|comment vous appelez|comment t[’']?appelles[- ]tu|tu t[’']appelles comment|quel est ton (?:pr[ée])?nom|come ti chiami|come si chiama|qual [eè] il tuo nome|wie hei(?:ß|ss)t du|wie hei(?:ß|ss)en sie|wie ist dein name|como (?:voc[eê] )?se chama|como te chamas|qual [eé] (?:o )?(?:seu|teu) nome/i;
@@ -1946,7 +1946,7 @@ const I18N = {
     accent_q: 'Sotaque do espanhol (voz e vocabulário):', accent_es: 'Espanha', accent_latam: 'América Latina',
     ptvar_q: 'Variante do português (voz, vocabulário e correções):', ptvar_br: 'Brasil', ptvar_pt: 'Portugal',
     style_q: 'Estilo da Lia:', style_friendly: 'Amigável', style_formal: 'Formal', style_fun: 'Divertida',
-    save_btn: 'Salvar e começar →', lz_correct_tr: 'Certo! Muito bem!', draft_restored: 'A sua última frase foi recuperada: confira e envie.', rep_title: 'Denunciar esta resposta', rep_offensive: 'Ofensiva ou inapropriada', rep_wrong: 'Errada ou enganosa', rep_other: 'Outro motivo', rep_comment_ph: 'Comentário (opcional)', rep_notice: 'O texto desta resposta e a sua última frase serão enviados à equipe da Parlia para análise. Nenhum dado do seu perfil é enviado.', rep_send: 'Enviar', rep_thanks: 'Obrigada. Vamos analisar.', rep_fail: 'Não foi possível enviar agora. Tente de novo mais tarde.', rep_done: 'Denunciada', rep_choose: 'Escolha um motivo.', mic_perm_q: 'A Lia precisa do microfone', mic_perm_sub: 'Para ouvir o que você diz e ajudar na pronúncia. A Parlia não grava nem guarda o áudio.', mic_perm_ok: 'Continuar', mic_perm_later: 'Agora não', app_version: 'App {v} (código {c}) · feito do site v{s}', lang_ptbr: 'Português (Brasil)', lang_ptpt: 'Português (Portugal)', lang_blocked: 'É a sua língua das explicações — troque no Perfil', lvls_A0: 'Do zero', lvls_A1: 'Iniciante', lvls_A2: 'Básico', lvls_B1: 'Intermediário', lvls_B2: 'Intermediário alto', lvls_C1: 'Avançado', lvls_C2: 'Proficiente', test_diff: 'O seu teste deu {level}. Atualizar?', nb_clear: 'Limpar Caderno deste idioma', nb_clear_q: 'Limpar o Caderno de {lang}?', nb_clear_sub: 'Os erros e as frases salvas deste idioma serão apagados.', nb_clear_yes: 'Limpar', nb_cleared: 'Caderno de {lang} limpo.', lvl_A0: 'Estou começando do zero', lvl_A1: 'Entendo e uso frases muito simples', lvl_A2: 'Falo de coisas do dia a dia com frases curtas', lvl_B1: 'Consigo falar em detalhe sobre temas do dia a dia', lvl_B2: 'Converso com fluência sobre muitos temas', lvl_C1: 'Me expresso com facilidade, também no trabalho', lvl_C2: 'Falo como um nativo, com nuances', goal_travel: 'Viajar', goal_abroad: 'Viver no estrangeiro', goal_work: 'Trabalho', goal_study: 'Estudos', goal_family: 'Família e amigos', goal_culture: 'Cultura e lazer', goal_exam: 'Exame ou certificado', goal_none: 'Sem objetivo definido', pf_b_personal: '👤 Pessoal', pf_b_study: '📚 Estudo', pf_b_look: '🎨 Aparência', pf_b_help: '💬 Contato e ajuda', contact_btn: '✉️ Falar com a Parlia', langs_title: 'Idiomas', langs_current: 'Estudando agora', langs_more: 'Mais idiomas', langs_modes: 'Modo de prática', modes_themes: '🎭 Temas', lang_lessons: '{d} de {total} lições', lang_nb: '📒 {n} no Caderno', lang_new: 'Ainda não começou', level_label: 'Nível', goal_label: 'Objetivo', contact_subject: 'Parlia — contato', contact_body: 'Escreva aqui a sua mensagem:', contact_device: 'Aparelho', contact_version: 'Versão', contact_lang: 'Idioma estudado', contact_ui: 'Língua da interface', level_goal_q: 'Nível e objetivo em cada idioma', backup_label: 'Backup (perfil, foto, caderno, racha, lições e testes):',
+    save_btn: 'Salvar e começar →', proc_timeout: 'Não consegui responder. Toque para tentar de novo.', lz_welcome_voice: 'Olá! Vamos começar a lição {n}: {title}. Hoje são {k} frases. Eu digo uma de cada vez: escute e repita.', lz_correct_tr: 'Certo! Muito bem!', draft_restored: 'A sua última frase foi recuperada: confira e envie.', rep_title: 'Denunciar esta resposta', rep_offensive: 'Ofensiva ou inapropriada', rep_wrong: 'Errada ou enganosa', rep_other: 'Outro motivo', rep_comment_ph: 'Comentário (opcional)', rep_notice: 'O texto desta resposta e a sua última frase serão enviados à equipe da Parlia para análise. Nenhum dado do seu perfil é enviado.', rep_send: 'Enviar', rep_thanks: 'Obrigada. Vamos analisar.', rep_fail: 'Não foi possível enviar agora. Tente de novo mais tarde.', rep_done: 'Denunciada', rep_choose: 'Escolha um motivo.', mic_perm_q: 'A Lia precisa do microfone', mic_perm_sub: 'Para ouvir o que você diz e ajudar na pronúncia. A Parlia não grava nem guarda o áudio.', mic_perm_ok: 'Continuar', mic_perm_later: 'Agora não', app_version: 'App {v} (código {c}) · feito do site v{s}', lang_ptbr: 'Português (Brasil)', lang_ptpt: 'Português (Portugal)', lang_blocked: 'É a sua língua das explicações — troque no Perfil', lvls_A0: 'Do zero', lvls_A1: 'Iniciante', lvls_A2: 'Básico', lvls_B1: 'Intermediário', lvls_B2: 'Intermediário alto', lvls_C1: 'Avançado', lvls_C2: 'Proficiente', test_diff: 'O seu teste deu {level}. Atualizar?', nb_clear: 'Limpar Caderno deste idioma', nb_clear_q: 'Limpar o Caderno de {lang}?', nb_clear_sub: 'Os erros e as frases salvas deste idioma serão apagados.', nb_clear_yes: 'Limpar', nb_cleared: 'Caderno de {lang} limpo.', lvl_A0: 'Estou começando do zero', lvl_A1: 'Entendo e uso frases muito simples', lvl_A2: 'Falo de coisas do dia a dia com frases curtas', lvl_B1: 'Consigo falar em detalhe sobre temas do dia a dia', lvl_B2: 'Converso com fluência sobre muitos temas', lvl_C1: 'Me expresso com facilidade, também no trabalho', lvl_C2: 'Falo como um nativo, com nuances', goal_travel: 'Viajar', goal_abroad: 'Viver no estrangeiro', goal_work: 'Trabalho', goal_study: 'Estudos', goal_family: 'Família e amigos', goal_culture: 'Cultura e lazer', goal_exam: 'Exame ou certificado', goal_none: 'Sem objetivo definido', pf_b_personal: '👤 Pessoal', pf_b_study: '📚 Estudo', pf_b_look: '🎨 Aparência', pf_b_help: '💬 Contato e ajuda', contact_btn: '✉️ Falar com a Parlia', langs_title: 'Idiomas', langs_current: 'Estudando agora', langs_more: 'Mais idiomas', langs_modes: 'Modo de prática', modes_themes: '🎭 Temas', lang_lessons: '{d} de {total} lições', lang_nb: '📒 {n} no Caderno', lang_new: 'Ainda não começou', level_label: 'Nível', goal_label: 'Objetivo', contact_subject: 'Parlia — contato', contact_body: 'Escreva aqui a sua mensagem:', contact_device: 'Aparelho', contact_version: 'Versão', contact_lang: 'Idioma estudado', contact_ui: 'Língua da interface', level_goal_q: 'Nível e objetivo em cada idioma', backup_label: 'Backup (perfil, foto, caderno, racha, lições e testes):',
     export_btn: '⬇️ Exportar meus dados', import_btn: '⬆️ Importar meus dados', name_required: 'Escreva o seu nome', yes_replace: 'Substituir', yes_update: 'Atualizar', keep_btn: 'Manter',
     lang_es: 'Espanhol', lang_en: 'Inglês', lang_fr: 'Francês', lang_it: 'Italiano', lang_pt: 'Português', lang_de: "Alemão",
     nb_title: '📒 Meu caderno', nb_sort_recent: 'Mais recentes', nb_sort_count: 'Mais repetidos', nb_times: 'Repetido {n} vezes', tab_errors: 'Meus erros', tab_saved: 'Salvas',
@@ -2008,7 +2008,7 @@ const I18N = {
     accent_q: 'Sotaque do espanhol (voz e vocabulário):', accent_es: 'Espanha', accent_latam: 'América Latina',
     ptvar_q: 'Variante do português (voz, vocabulário e correções):', ptvar_br: 'Brasil', ptvar_pt: 'Portugal',
     style_q: 'Estilo da Lia:', style_friendly: 'Amigável', style_formal: 'Formal', style_fun: 'Divertida',
-    save_btn: 'Guardar e começar →', lz_correct_tr: 'Certo! Muito bem!', draft_restored: 'A tua última frase foi recuperada: confirma e envia.', rep_title: 'Denunciar esta resposta', rep_offensive: 'Ofensiva ou inapropriada', rep_wrong: 'Errada ou enganadora', rep_other: 'Outro motivo', rep_comment_ph: 'Comentário (opcional)', rep_notice: 'O texto desta resposta e a tua última frase serão enviados à equipa da Parlia para análise. Nenhum dado do teu perfil é enviado.', rep_send: 'Enviar', rep_thanks: 'Obrigada. Vamos analisar.', rep_fail: 'Não foi possível enviar agora. Tenta de novo mais tarde.', rep_done: 'Denunciada', rep_choose: 'Escolhe um motivo.', mic_perm_q: 'A Lia precisa do microfone', mic_perm_sub: 'Para ouvir o que dizes e ajudar na pronúncia. A Parlia não grava nem guarda o áudio.', mic_perm_ok: 'Continuar', mic_perm_later: 'Agora não', app_version: 'App {v} (código {c}) · feita do site v{s}', lang_ptbr: 'Português (Brasil)', lang_ptpt: 'Português (Portugal)', lang_blocked: 'É a tua língua das explicações — muda no Perfil', lvls_A0: 'Do zero', lvls_A1: 'Iniciante', lvls_A2: 'Básico', lvls_B1: 'Intermédio', lvls_B2: 'Intermédio alto', lvls_C1: 'Avançado', lvls_C2: 'Proficiente', test_diff: 'O teu teste deu {level}. Atualizar?', nb_clear: 'Limpar o Caderno deste idioma', nb_clear_q: 'Limpar o Caderno de {lang}?', nb_clear_sub: 'Os erros e as frases guardadas deste idioma vão ser apagados.', nb_clear_yes: 'Limpar', nb_cleared: 'Caderno de {lang} limpo.', lvl_A0: 'Estou a começar do zero', lvl_A1: 'Entendo e uso frases muito simples', lvl_A2: 'Falo de coisas do dia a dia com frases curtas', lvl_B1: 'Consigo falar em pormenor sobre temas do dia a dia', lvl_B2: 'Converso com fluência sobre muitos temas', lvl_C1: 'Exprimo-me com facilidade, também no trabalho', lvl_C2: 'Falo como um nativo, com nuances', goal_travel: 'Viajar', goal_abroad: 'Viver no estrangeiro', goal_work: 'Trabalho', goal_study: 'Estudos', goal_family: 'Família e amigos', goal_culture: 'Cultura e lazer', goal_exam: 'Exame ou certificado', goal_none: 'Sem objetivo definido', pf_b_personal: '👤 Pessoal', pf_b_study: '📚 Estudo', pf_b_look: '🎨 Aparência', pf_b_help: '💬 Contacto e ajuda', contact_btn: '✉️ Falar com a Parlia', langs_title: 'Idiomas', langs_current: 'A estudar agora', langs_more: 'Mais idiomas', langs_modes: 'Modo de prática', modes_themes: '🎭 Temas', lang_lessons: '{d} de {total} lições', lang_nb: '📒 {n} no Caderno', lang_new: 'Ainda não começou', level_label: 'Nível', goal_label: 'Objetivo', contact_subject: 'Parlia — contacto', contact_body: 'Escreve aqui a tua mensagem:', contact_device: 'Aparelho', contact_version: 'Versão', contact_lang: 'Idioma estudado', contact_ui: 'Língua da interface', level_goal_q: 'Nível e objetivo em cada idioma', backup_label: 'Cópia de segurança (perfil, foto, caderno, racha, lições e testes):',
+    save_btn: 'Guardar e começar →', proc_timeout: 'Não consegui responder. Toca para tentar de novo.', lz_welcome_voice: 'Olá! Vamos começar a lição {n}: {title}. Hoje são {k} frases. Digo uma de cada vez: ouve e repete.', lz_correct_tr: 'Certo! Muito bem!', draft_restored: 'A tua última frase foi recuperada: confirma e envia.', rep_title: 'Denunciar esta resposta', rep_offensive: 'Ofensiva ou inapropriada', rep_wrong: 'Errada ou enganadora', rep_other: 'Outro motivo', rep_comment_ph: 'Comentário (opcional)', rep_notice: 'O texto desta resposta e a tua última frase serão enviados à equipa da Parlia para análise. Nenhum dado do teu perfil é enviado.', rep_send: 'Enviar', rep_thanks: 'Obrigada. Vamos analisar.', rep_fail: 'Não foi possível enviar agora. Tenta de novo mais tarde.', rep_done: 'Denunciada', rep_choose: 'Escolhe um motivo.', mic_perm_q: 'A Lia precisa do microfone', mic_perm_sub: 'Para ouvir o que dizes e ajudar na pronúncia. A Parlia não grava nem guarda o áudio.', mic_perm_ok: 'Continuar', mic_perm_later: 'Agora não', app_version: 'App {v} (código {c}) · feita do site v{s}', lang_ptbr: 'Português (Brasil)', lang_ptpt: 'Português (Portugal)', lang_blocked: 'É a tua língua das explicações — muda no Perfil', lvls_A0: 'Do zero', lvls_A1: 'Iniciante', lvls_A2: 'Básico', lvls_B1: 'Intermédio', lvls_B2: 'Intermédio alto', lvls_C1: 'Avançado', lvls_C2: 'Proficiente', test_diff: 'O teu teste deu {level}. Atualizar?', nb_clear: 'Limpar o Caderno deste idioma', nb_clear_q: 'Limpar o Caderno de {lang}?', nb_clear_sub: 'Os erros e as frases guardadas deste idioma vão ser apagados.', nb_clear_yes: 'Limpar', nb_cleared: 'Caderno de {lang} limpo.', lvl_A0: 'Estou a começar do zero', lvl_A1: 'Entendo e uso frases muito simples', lvl_A2: 'Falo de coisas do dia a dia com frases curtas', lvl_B1: 'Consigo falar em pormenor sobre temas do dia a dia', lvl_B2: 'Converso com fluência sobre muitos temas', lvl_C1: 'Exprimo-me com facilidade, também no trabalho', lvl_C2: 'Falo como um nativo, com nuances', goal_travel: 'Viajar', goal_abroad: 'Viver no estrangeiro', goal_work: 'Trabalho', goal_study: 'Estudos', goal_family: 'Família e amigos', goal_culture: 'Cultura e lazer', goal_exam: 'Exame ou certificado', goal_none: 'Sem objetivo definido', pf_b_personal: '👤 Pessoal', pf_b_study: '📚 Estudo', pf_b_look: '🎨 Aparência', pf_b_help: '💬 Contacto e ajuda', contact_btn: '✉️ Falar com a Parlia', langs_title: 'Idiomas', langs_current: 'A estudar agora', langs_more: 'Mais idiomas', langs_modes: 'Modo de prática', modes_themes: '🎭 Temas', lang_lessons: '{d} de {total} lições', lang_nb: '📒 {n} no Caderno', lang_new: 'Ainda não começou', level_label: 'Nível', goal_label: 'Objetivo', contact_subject: 'Parlia — contacto', contact_body: 'Escreve aqui a tua mensagem:', contact_device: 'Aparelho', contact_version: 'Versão', contact_lang: 'Idioma estudado', contact_ui: 'Língua da interface', level_goal_q: 'Nível e objetivo em cada idioma', backup_label: 'Cópia de segurança (perfil, foto, caderno, racha, lições e testes):',
     export_btn: '⬇️ Exportar os meus dados', import_btn: '⬆️ Importar os meus dados', name_required: 'Escreve o teu nome', yes_replace: 'Substituir', yes_update: 'Atualizar', keep_btn: 'Manter',
     lang_es: 'Espanhol', lang_en: 'Inglês', lang_fr: 'Francês', lang_it: 'Italiano', lang_pt: 'Português', lang_de: "Alemão",
     nb_title: '📒 O meu caderno', nb_sort_recent: 'Mais recentes', nb_sort_count: 'Mais repetidos', nb_times: 'Repetido {n} vezes', tab_errors: 'Os meus erros', tab_saved: 'Guardadas',
@@ -2070,7 +2070,7 @@ const I18N = {
     accent_q: 'Acento del español (voz y vocabulario):', accent_es: 'España', accent_latam: 'América Latina',
     ptvar_q: 'Variante del portugués (voz, vocabulario y correcciones):', ptvar_br: 'Brasil', ptvar_pt: 'Portugal',
     style_q: 'Estilo de Lia:', style_friendly: 'Amable', style_formal: 'Formal', style_fun: 'Divertida',
-    save_btn: 'Guardar y empezar →', lz_correct_tr: '¡Correcto! ¡Muy bien!', draft_restored: 'Recuperamos tu última frase: revísala y envíala.', rep_title: 'Denunciar esta respuesta', rep_offensive: 'Ofensiva o inapropiada', rep_wrong: 'Incorrecta o engañosa', rep_other: 'Otro motivo', rep_comment_ph: 'Comentario (opcional)', rep_notice: 'El texto de esta respuesta y tu última frase se enviarán al equipo de la Parlia para su análisis. No se envía ningún dato de tu perfil.', rep_send: 'Enviar', rep_thanks: 'Gracias. Lo vamos a revisar.', rep_fail: 'No se pudo enviar ahora. Inténtalo de nuevo más tarde.', rep_done: 'Denunciada', rep_choose: 'Elige un motivo.', mic_perm_q: 'Lia necesita el micrófono', mic_perm_sub: 'Para escuchar lo que dices y ayudarte con la pronunciación. La Parlia no graba ni guarda el audio.', mic_perm_ok: 'Continuar', mic_perm_later: 'Ahora no', app_version: 'App {v} (código {c}) · hecha del sitio v{s}', lang_ptbr: 'Portugués (Brasil)', lang_ptpt: 'Portugués (Portugal)', lang_blocked: 'Es tu lengua de las explicaciones — cámbiala en el Perfil', lvls_A0: 'Desde cero', lvls_A1: 'Principiante', lvls_A2: 'Básico', lvls_B1: 'Intermedio', lvls_B2: 'Intermedio alto', lvls_C1: 'Avanzado', lvls_C2: 'Dominio', test_diff: 'Tu prueba dio {level}. ¿Actualizar?', nb_clear: 'Vaciar el Cuaderno de este idioma', nb_clear_q: '¿Vaciar el Cuaderno de {lang}?', nb_clear_sub: 'Se borrarán los errores y las frases guardadas de este idioma.', nb_clear_yes: 'Vaciar', nb_cleared: 'Cuaderno de {lang} vaciado.', lvl_A0: 'Empiezo desde cero', lvl_A1: 'Entiendo y uso frases muy sencillas', lvl_A2: 'Hablo de cosas cotidianas con frases cortas', lvl_B1: 'Puedo hablar en detalle sobre temas cotidianos', lvl_B2: 'Converso con fluidez sobre muchos temas', lvl_C1: 'Me expreso con facilidad, también en el trabajo', lvl_C2: 'Hablo como un nativo, con matices', goal_travel: 'Viajar', goal_abroad: 'Vivir en el extranjero', goal_work: 'Trabajo', goal_study: 'Estudios', goal_family: 'Familia y amigos', goal_culture: 'Cultura y ocio', goal_exam: 'Examen o certificado', goal_none: 'Sin objetivo definido', pf_b_personal: '👤 Personal', pf_b_study: '📚 Estudio', pf_b_look: '🎨 Apariencia', pf_b_help: '💬 Contacto y ayuda', contact_btn: '✉️ Escribir a la Parlia', langs_title: 'Idiomas', langs_current: 'Estudiando ahora', langs_more: 'Más idiomas', langs_modes: 'Modo de práctica', modes_themes: '🎭 Temas', lang_lessons: '{d} de {total} lecciones', lang_nb: '📒 {n} en el Cuaderno', lang_new: 'Aún no empezaste', level_label: 'Nivel', goal_label: 'Objetivo', contact_subject: 'Parlia — contacto', contact_body: 'Escribe aquí tu mensaje:', contact_device: 'Dispositivo', contact_version: 'Versión', contact_lang: 'Idioma que estudias', contact_ui: 'Lengua de la interfaz', level_goal_q: 'Nivel y objetivo en cada idioma', backup_label: 'Copia de seguridad (perfil, foto, cuaderno, racha, lecciones y pruebas):',
+    save_btn: 'Guardar y empezar →', proc_timeout: 'No pude responder. Toca para intentarlo de nuevo.', lz_welcome_voice: '¡Hola! Empezamos la lección {n}: {title}. Hoy son {k} frases. Digo una cada vez: escucha y repite.', lz_correct_tr: '¡Correcto! ¡Muy bien!', draft_restored: 'Recuperamos tu última frase: revísala y envíala.', rep_title: 'Denunciar esta respuesta', rep_offensive: 'Ofensiva o inapropiada', rep_wrong: 'Incorrecta o engañosa', rep_other: 'Otro motivo', rep_comment_ph: 'Comentario (opcional)', rep_notice: 'El texto de esta respuesta y tu última frase se enviarán al equipo de la Parlia para su análisis. No se envía ningún dato de tu perfil.', rep_send: 'Enviar', rep_thanks: 'Gracias. Lo vamos a revisar.', rep_fail: 'No se pudo enviar ahora. Inténtalo de nuevo más tarde.', rep_done: 'Denunciada', rep_choose: 'Elige un motivo.', mic_perm_q: 'Lia necesita el micrófono', mic_perm_sub: 'Para escuchar lo que dices y ayudarte con la pronunciación. La Parlia no graba ni guarda el audio.', mic_perm_ok: 'Continuar', mic_perm_later: 'Ahora no', app_version: 'App {v} (código {c}) · hecha del sitio v{s}', lang_ptbr: 'Portugués (Brasil)', lang_ptpt: 'Portugués (Portugal)', lang_blocked: 'Es tu lengua de las explicaciones — cámbiala en el Perfil', lvls_A0: 'Desde cero', lvls_A1: 'Principiante', lvls_A2: 'Básico', lvls_B1: 'Intermedio', lvls_B2: 'Intermedio alto', lvls_C1: 'Avanzado', lvls_C2: 'Dominio', test_diff: 'Tu prueba dio {level}. ¿Actualizar?', nb_clear: 'Vaciar el Cuaderno de este idioma', nb_clear_q: '¿Vaciar el Cuaderno de {lang}?', nb_clear_sub: 'Se borrarán los errores y las frases guardadas de este idioma.', nb_clear_yes: 'Vaciar', nb_cleared: 'Cuaderno de {lang} vaciado.', lvl_A0: 'Empiezo desde cero', lvl_A1: 'Entiendo y uso frases muy sencillas', lvl_A2: 'Hablo de cosas cotidianas con frases cortas', lvl_B1: 'Puedo hablar en detalle sobre temas cotidianos', lvl_B2: 'Converso con fluidez sobre muchos temas', lvl_C1: 'Me expreso con facilidad, también en el trabajo', lvl_C2: 'Hablo como un nativo, con matices', goal_travel: 'Viajar', goal_abroad: 'Vivir en el extranjero', goal_work: 'Trabajo', goal_study: 'Estudios', goal_family: 'Familia y amigos', goal_culture: 'Cultura y ocio', goal_exam: 'Examen o certificado', goal_none: 'Sin objetivo definido', pf_b_personal: '👤 Personal', pf_b_study: '📚 Estudio', pf_b_look: '🎨 Apariencia', pf_b_help: '💬 Contacto y ayuda', contact_btn: '✉️ Escribir a la Parlia', langs_title: 'Idiomas', langs_current: 'Estudiando ahora', langs_more: 'Más idiomas', langs_modes: 'Modo de práctica', modes_themes: '🎭 Temas', lang_lessons: '{d} de {total} lecciones', lang_nb: '📒 {n} en el Cuaderno', lang_new: 'Aún no empezaste', level_label: 'Nivel', goal_label: 'Objetivo', contact_subject: 'Parlia — contacto', contact_body: 'Escribe aquí tu mensaje:', contact_device: 'Dispositivo', contact_version: 'Versión', contact_lang: 'Idioma que estudias', contact_ui: 'Lengua de la interfaz', level_goal_q: 'Nivel y objetivo en cada idioma', backup_label: 'Copia de seguridad (perfil, foto, cuaderno, racha, lecciones y pruebas):',
     export_btn: '⬇️ Exportar mis datos', import_btn: '⬆️ Importar mis datos', name_required: 'Escribe tu nombre', yes_replace: 'Sustituir', yes_update: 'Actualizar', keep_btn: 'Mantener',
     lang_es: 'Español', lang_en: 'Inglés', lang_fr: 'Francés', lang_it: 'Italiano', lang_pt: 'Portugués', lang_de: "Alemán",
     nb_title: '📒 Mi cuaderno', nb_sort_recent: 'Más recientes', nb_sort_count: 'Más repetidos', nb_times: 'Repetido {n} veces', tab_errors: 'Mis errores', tab_saved: 'Guardadas',
@@ -2132,7 +2132,7 @@ const I18N = {
     accent_q: 'Spanish accent (voice and vocabulary):', accent_es: 'Spain', accent_latam: 'Latin America',
     ptvar_q: 'Portuguese variant (voice, vocabulary and corrections):', ptvar_br: 'Brazil', ptvar_pt: 'Portugal',
     style_q: 'Lia’s style:', style_friendly: 'Friendly', style_formal: 'Formal', style_fun: 'Fun',
-    save_btn: 'Save and start →', lz_correct_tr: 'Correct! Very good!', draft_restored: 'Your last sentence was recovered: check it and send it.', rep_title: 'Report this response', rep_offensive: 'Offensive or inappropriate', rep_wrong: 'Wrong or misleading', rep_other: 'Other reason', rep_comment_ph: 'Comment (optional)', rep_notice: 'The text of this response and your last sentence will be sent to the Parlia team for review. No profile data is sent.', rep_send: 'Send', rep_thanks: 'Thank you. We will look into it.', rep_fail: 'Could not send right now. Please try again later.', rep_done: 'Reported', rep_choose: 'Choose a reason.', mic_perm_q: 'Lia needs the microphone', mic_perm_sub: 'To hear what you say and help with your pronunciation. Parlia does not record or store the audio.', mic_perm_ok: 'Continue', mic_perm_later: 'Not now', app_version: 'App {v} (code {c}) · built from site v{s}', lang_ptbr: 'Portuguese (Brazil)', lang_ptpt: 'Portuguese (Portugal)', lang_blocked: 'It’s your explanation language — change it in your Profile', lvls_A0: 'Starter', lvls_A1: 'Beginner', lvls_A2: 'Elementary', lvls_B1: 'Intermediate', lvls_B2: 'Upper intermediate', lvls_C1: 'Advanced', lvls_C2: 'Proficient', test_diff: 'Your test result was {level}. Update?', nb_clear: 'Clear this language’s Notebook', nb_clear_q: 'Clear the {lang} Notebook?', nb_clear_sub: 'The mistakes and saved sentences for this language will be deleted.', nb_clear_yes: 'Clear', nb_cleared: '{lang} Notebook cleared.', lvl_A0: 'I’m starting from zero', lvl_A1: 'I understand and use very simple phrases', lvl_A2: 'I talk about everyday things in short sentences', lvl_B1: 'I can talk in detail about everyday topics', lvl_B2: 'I speak fluently about many topics', lvl_C1: 'I express myself easily, also at work', lvl_C2: 'I speak like a native, with nuance', goal_travel: 'Travel', goal_abroad: 'Living abroad', goal_work: 'Work', goal_study: 'Studies', goal_family: 'Family and friends', goal_culture: 'Culture and leisure', goal_exam: 'Exam or certificate', goal_none: 'No set goal', pf_b_personal: '👤 Personal', pf_b_study: '📚 Study', pf_b_look: '🎨 Appearance', pf_b_help: '💬 Contact and help', contact_btn: '✉️ Contact Parlia', langs_title: 'Languages', langs_current: 'Studying now', langs_more: 'More languages', langs_modes: 'Practice mode', modes_themes: '🎭 Topics', lang_lessons: '{d} of {total} lessons', lang_nb: '📒 {n} in your Notebook', lang_new: 'Not started yet', level_label: 'Level', goal_label: 'Goal', contact_subject: 'Parlia — contact', contact_body: 'Write your message here:', contact_device: 'Device', contact_version: 'Version', contact_lang: 'Language studied', contact_ui: 'Interface language', level_goal_q: 'Level and goal for each language', backup_label: 'Backup (profile, photo, notebook, streak, lessons and tests):',
+    save_btn: 'Save and start →', proc_timeout: 'I could not answer. Tap to try again.', lz_welcome_voice: 'Hi! Let’s start lesson {n}: {title}. There are {k} phrases today. I’ll say one at a time: listen and repeat.', lz_correct_tr: 'Correct! Very good!', draft_restored: 'Your last sentence was recovered: check it and send it.', rep_title: 'Report this response', rep_offensive: 'Offensive or inappropriate', rep_wrong: 'Wrong or misleading', rep_other: 'Other reason', rep_comment_ph: 'Comment (optional)', rep_notice: 'The text of this response and your last sentence will be sent to the Parlia team for review. No profile data is sent.', rep_send: 'Send', rep_thanks: 'Thank you. We will look into it.', rep_fail: 'Could not send right now. Please try again later.', rep_done: 'Reported', rep_choose: 'Choose a reason.', mic_perm_q: 'Lia needs the microphone', mic_perm_sub: 'To hear what you say and help with your pronunciation. Parlia does not record or store the audio.', mic_perm_ok: 'Continue', mic_perm_later: 'Not now', app_version: 'App {v} (code {c}) · built from site v{s}', lang_ptbr: 'Portuguese (Brazil)', lang_ptpt: 'Portuguese (Portugal)', lang_blocked: 'It’s your explanation language — change it in your Profile', lvls_A0: 'Starter', lvls_A1: 'Beginner', lvls_A2: 'Elementary', lvls_B1: 'Intermediate', lvls_B2: 'Upper intermediate', lvls_C1: 'Advanced', lvls_C2: 'Proficient', test_diff: 'Your test result was {level}. Update?', nb_clear: 'Clear this language’s Notebook', nb_clear_q: 'Clear the {lang} Notebook?', nb_clear_sub: 'The mistakes and saved sentences for this language will be deleted.', nb_clear_yes: 'Clear', nb_cleared: '{lang} Notebook cleared.', lvl_A0: 'I’m starting from zero', lvl_A1: 'I understand and use very simple phrases', lvl_A2: 'I talk about everyday things in short sentences', lvl_B1: 'I can talk in detail about everyday topics', lvl_B2: 'I speak fluently about many topics', lvl_C1: 'I express myself easily, also at work', lvl_C2: 'I speak like a native, with nuance', goal_travel: 'Travel', goal_abroad: 'Living abroad', goal_work: 'Work', goal_study: 'Studies', goal_family: 'Family and friends', goal_culture: 'Culture and leisure', goal_exam: 'Exam or certificate', goal_none: 'No set goal', pf_b_personal: '👤 Personal', pf_b_study: '📚 Study', pf_b_look: '🎨 Appearance', pf_b_help: '💬 Contact and help', contact_btn: '✉️ Contact Parlia', langs_title: 'Languages', langs_current: 'Studying now', langs_more: 'More languages', langs_modes: 'Practice mode', modes_themes: '🎭 Topics', lang_lessons: '{d} of {total} lessons', lang_nb: '📒 {n} in your Notebook', lang_new: 'Not started yet', level_label: 'Level', goal_label: 'Goal', contact_subject: 'Parlia — contact', contact_body: 'Write your message here:', contact_device: 'Device', contact_version: 'Version', contact_lang: 'Language studied', contact_ui: 'Interface language', level_goal_q: 'Level and goal for each language', backup_label: 'Backup (profile, photo, notebook, streak, lessons and tests):',
     export_btn: '⬇️ Export my data', import_btn: '⬆️ Import my data', name_required: 'Write your name', yes_replace: 'Replace', yes_update: 'Update', keep_btn: 'Keep',
     lang_es: 'Spanish', lang_en: 'English', lang_fr: 'French', lang_it: 'Italian', lang_pt: 'Portuguese', lang_de: "German",
     nb_title: '📒 My notebook', nb_sort_recent: 'Most recent', nb_sort_count: 'Most repeated', nb_times: 'Repeated {n} times', tab_errors: 'My mistakes', tab_saved: 'Saved',
@@ -2194,7 +2194,7 @@ const I18N = {
     accent_q: 'Accent de l’espagnol (voix et vocabulaire) :', accent_es: 'Espagne', accent_latam: 'Amérique latine',
     ptvar_q: 'Variante du portugais (voix, vocabulaire et corrections) :', ptvar_br: 'Brésil', ptvar_pt: 'Portugal',
     style_q: 'Style de Lia :', style_friendly: 'Sympathique', style_formal: 'Formel', style_fun: 'Drôle',
-    save_btn: 'Enregistrer et commencer →', lz_correct_tr: 'C’est juste ! Très bien !', draft_restored: 'Ta dernière phrase a été récupérée : vérifie-la et envoie-la.', rep_title: 'Signaler cette réponse', rep_offensive: 'Offensante ou inappropriée', rep_wrong: 'Fausse ou trompeuse', rep_other: 'Autre motif', rep_comment_ph: 'Commentaire (facultatif)', rep_notice: 'Le texte de cette réponse et ta dernière phrase seront envoyés à l’équipe de Parlia pour analyse. Aucune donnée de ton profil n’est envoyée.', rep_send: 'Envoyer', rep_thanks: 'Merci. Nous allons l’examiner.', rep_fail: 'Impossible d’envoyer pour le moment. Réessaie plus tard.', rep_done: 'Signalée', rep_choose: 'Choisis un motif.', mic_perm_q: 'Lia a besoin du micro', mic_perm_sub: 'Pour entendre ce que tu dis et t’aider avec la prononciation. Parlia n’enregistre ni ne conserve l’audio.', mic_perm_ok: 'Continuer', mic_perm_later: 'Pas maintenant', app_version: 'App {v} (code {c}) · faite à partir du site v{s}', lang_ptbr: 'Portugais (Brésil)', lang_ptpt: 'Portugais (Portugal)', lang_blocked: 'C’est ta langue des explications — change-la dans le Profil', lvls_A0: 'De zéro', lvls_A1: 'Débutant', lvls_A2: 'Élémentaire', lvls_B1: 'Intermédiaire', lvls_B2: 'Intermédiaire avancé', lvls_C1: 'Avancé', lvls_C2: 'Maîtrise', test_diff: 'Ton test a donné {level}. Mettre à jour ?', nb_clear: 'Vider le Carnet de cette langue', nb_clear_q: 'Vider le Carnet de {lang} ?', nb_clear_sub: 'Les erreurs et les phrases enregistrées de cette langue seront effacées.', nb_clear_yes: 'Vider', nb_cleared: 'Carnet de {lang} vidé.', lvl_A0: 'Je commence de zéro', lvl_A1: 'Je comprends et j’utilise des phrases très simples', lvl_A2: 'Je parle du quotidien avec des phrases courtes', lvl_B1: 'Je peux parler en détail de sujets du quotidien', lvl_B2: 'Je parle avec aisance de nombreux sujets', lvl_C1: 'Je m’exprime facilement, même au travail', lvl_C2: 'Je parle comme un natif, avec des nuances', goal_travel: 'Voyager', goal_abroad: 'Vivre à l’étranger', goal_work: 'Travail', goal_study: 'Études', goal_family: 'Famille et amis', goal_culture: 'Culture et loisirs', goal_exam: 'Examen ou certificat', goal_none: 'Pas d’objectif défini', pf_b_personal: '👤 Personnel', pf_b_study: '📚 Études', pf_b_look: '🎨 Apparence', pf_b_help: '💬 Contact et aide', contact_btn: '✉️ Écrire à Parlia', langs_title: 'Langues', langs_current: 'En cours', langs_more: 'Autres langues', langs_modes: 'Mode de pratique', modes_themes: '🎭 Thèmes', lang_lessons: '{d} leçons sur {total}', lang_nb: '📒 {n} dans le Carnet', lang_new: 'Pas encore commencé', level_label: 'Niveau', goal_label: 'Objectif', contact_subject: 'Parlia — contact', contact_body: 'Écris ton message ici :', contact_device: 'Appareil', contact_version: 'Version', contact_lang: 'Langue étudiée', contact_ui: 'Langue de l’interface', level_goal_q: 'Niveau et objectif pour chaque langue', backup_label: 'Sauvegarde (profil, photo, carnet, série, leçons et tests) :',
+    save_btn: 'Enregistrer et commencer →', proc_timeout: 'Je n’ai pas pu répondre. Touche pour réessayer.', lz_welcome_voice: 'Bonjour ! On commence la leçon {n} : {title}. Aujourd’hui, {k} phrases. Je dis une phrase à la fois : écoute et répète.', lz_correct_tr: 'C’est juste ! Très bien !', draft_restored: 'Ta dernière phrase a été récupérée : vérifie-la et envoie-la.', rep_title: 'Signaler cette réponse', rep_offensive: 'Offensante ou inappropriée', rep_wrong: 'Fausse ou trompeuse', rep_other: 'Autre motif', rep_comment_ph: 'Commentaire (facultatif)', rep_notice: 'Le texte de cette réponse et ta dernière phrase seront envoyés à l’équipe de Parlia pour analyse. Aucune donnée de ton profil n’est envoyée.', rep_send: 'Envoyer', rep_thanks: 'Merci. Nous allons l’examiner.', rep_fail: 'Impossible d’envoyer pour le moment. Réessaie plus tard.', rep_done: 'Signalée', rep_choose: 'Choisis un motif.', mic_perm_q: 'Lia a besoin du micro', mic_perm_sub: 'Pour entendre ce que tu dis et t’aider avec la prononciation. Parlia n’enregistre ni ne conserve l’audio.', mic_perm_ok: 'Continuer', mic_perm_later: 'Pas maintenant', app_version: 'App {v} (code {c}) · faite à partir du site v{s}', lang_ptbr: 'Portugais (Brésil)', lang_ptpt: 'Portugais (Portugal)', lang_blocked: 'C’est ta langue des explications — change-la dans le Profil', lvls_A0: 'De zéro', lvls_A1: 'Débutant', lvls_A2: 'Élémentaire', lvls_B1: 'Intermédiaire', lvls_B2: 'Intermédiaire avancé', lvls_C1: 'Avancé', lvls_C2: 'Maîtrise', test_diff: 'Ton test a donné {level}. Mettre à jour ?', nb_clear: 'Vider le Carnet de cette langue', nb_clear_q: 'Vider le Carnet de {lang} ?', nb_clear_sub: 'Les erreurs et les phrases enregistrées de cette langue seront effacées.', nb_clear_yes: 'Vider', nb_cleared: 'Carnet de {lang} vidé.', lvl_A0: 'Je commence de zéro', lvl_A1: 'Je comprends et j’utilise des phrases très simples', lvl_A2: 'Je parle du quotidien avec des phrases courtes', lvl_B1: 'Je peux parler en détail de sujets du quotidien', lvl_B2: 'Je parle avec aisance de nombreux sujets', lvl_C1: 'Je m’exprime facilement, même au travail', lvl_C2: 'Je parle comme un natif, avec des nuances', goal_travel: 'Voyager', goal_abroad: 'Vivre à l’étranger', goal_work: 'Travail', goal_study: 'Études', goal_family: 'Famille et amis', goal_culture: 'Culture et loisirs', goal_exam: 'Examen ou certificat', goal_none: 'Pas d’objectif défini', pf_b_personal: '👤 Personnel', pf_b_study: '📚 Études', pf_b_look: '🎨 Apparence', pf_b_help: '💬 Contact et aide', contact_btn: '✉️ Écrire à Parlia', langs_title: 'Langues', langs_current: 'En cours', langs_more: 'Autres langues', langs_modes: 'Mode de pratique', modes_themes: '🎭 Thèmes', lang_lessons: '{d} leçons sur {total}', lang_nb: '📒 {n} dans le Carnet', lang_new: 'Pas encore commencé', level_label: 'Niveau', goal_label: 'Objectif', contact_subject: 'Parlia — contact', contact_body: 'Écris ton message ici :', contact_device: 'Appareil', contact_version: 'Version', contact_lang: 'Langue étudiée', contact_ui: 'Langue de l’interface', level_goal_q: 'Niveau et objectif pour chaque langue', backup_label: 'Sauvegarde (profil, photo, carnet, série, leçons et tests) :',
     export_btn: '⬇️ Exporter mes données', import_btn: '⬆️ Importer mes données', name_required: 'Écris ton prénom', yes_replace: 'Remplacer', yes_update: 'Mettre à jour', keep_btn: 'Garder',
     lang_es: 'Espagnol', lang_en: 'Anglais', lang_fr: 'Français', lang_it: 'Italien', lang_pt: 'Portugais', lang_de: "Allemand",
     nb_title: '📒 Mon carnet', nb_sort_recent: 'Plus récents', nb_sort_count: 'Plus fréquents', nb_times: 'Répété {n} fois', tab_errors: 'Mes erreurs', tab_saved: 'Enregistrées',
@@ -2256,7 +2256,7 @@ const I18N = {
     accent_q: 'Accento dello spagnolo (voce e vocabolario):', accent_es: 'Spagna', accent_latam: 'America Latina',
     ptvar_q: 'Variante del portoghese (voce, vocabolario e correzioni):', ptvar_br: 'Brasile', ptvar_pt: 'Portogallo',
     style_q: 'Stile di Lia:', style_friendly: 'Amichevole', style_formal: 'Formale', style_fun: 'Divertente',
-    save_btn: 'Salva e inizia →', lz_correct_tr: 'Giusto! Molto bene!', draft_restored: 'La tua ultima frase è stata recuperata: controllala e inviala.', rep_title: 'Segnala questa risposta', rep_offensive: 'Offensiva o inappropriata', rep_wrong: 'Sbagliata o fuorviante', rep_other: 'Altro motivo', rep_comment_ph: 'Commento (facoltativo)', rep_notice: 'Il testo di questa risposta e la tua ultima frase saranno inviati al team di Parlia per l’analisi. Nessun dato del tuo profilo viene inviato.', rep_send: 'Invia', rep_thanks: 'Grazie. Lo esamineremo.', rep_fail: 'Impossibile inviare ora. Riprova più tardi.', rep_done: 'Segnalata', rep_choose: 'Scegli un motivo.', mic_perm_q: 'Lia ha bisogno del microfono', mic_perm_sub: 'Per ascoltare quello che dici e aiutarti con la pronuncia. Parlia non registra né salva l’audio.', mic_perm_ok: 'Continua', mic_perm_later: 'Non ora', app_version: 'App {v} (codice {c}) · fatta dal sito v{s}', lang_ptbr: 'Portoghese (Brasile)', lang_ptpt: 'Portoghese (Portogallo)', lang_blocked: 'È la tua lingua delle spiegazioni — cambiala nel Profilo', lvls_A0: 'Da zero', lvls_A1: 'Principiante', lvls_A2: 'Elementare', lvls_B1: 'Intermedio', lvls_B2: 'Intermedio avanzato', lvls_C1: 'Avanzato', lvls_C2: 'Padronanza', test_diff: 'Il tuo test ha dato {level}. Aggiornare?', nb_clear: 'Svuota il Quaderno di questa lingua', nb_clear_q: 'Svuotare il Quaderno di {lang}?', nb_clear_sub: 'Gli errori e le frasi salvate di questa lingua saranno cancellati.', nb_clear_yes: 'Svuota', nb_cleared: 'Quaderno di {lang} svuotato.', lvl_A0: 'Comincio da zero', lvl_A1: 'Capisco e uso frasi molto semplici', lvl_A2: 'Parlo della vita quotidiana con frasi brevi', lvl_B1: 'Posso parlare in dettaglio di temi quotidiani', lvl_B2: 'Converso con scioltezza su molti temi', lvl_C1: 'Mi esprimo con facilità, anche al lavoro', lvl_C2: 'Parlo come un madrelingua, con sfumature', goal_travel: 'Viaggiare', goal_abroad: 'Vivere all’estero', goal_work: 'Lavoro', goal_study: 'Studio', goal_family: 'Famiglia e amici', goal_culture: 'Cultura e tempo libero', goal_exam: 'Esame o certificato', goal_none: 'Nessun obiettivo', pf_b_personal: '👤 Personale', pf_b_study: '📚 Studio', pf_b_look: '🎨 Aspetto', pf_b_help: '💬 Contatti e aiuto', contact_btn: '✉️ Scrivi a Parlia', langs_title: 'Lingue', langs_current: 'Stai studiando', langs_more: 'Altre lingue', langs_modes: 'Modalità di pratica', modes_themes: '🎭 Temi', lang_lessons: '{d} lezioni su {total}', lang_nb: '📒 {n} nel Quaderno', lang_new: 'Non ancora iniziata', level_label: 'Livello', goal_label: 'Obiettivo', contact_subject: 'Parlia — contatto', contact_body: 'Scrivi qui il tuo messaggio:', contact_device: 'Dispositivo', contact_version: 'Versione', contact_lang: 'Lingua studiata', contact_ui: 'Lingua dell’interfaccia', level_goal_q: 'Livello e obiettivo per ogni lingua', backup_label: 'Backup (profilo, foto, quaderno, serie, lezioni e test):',
+    save_btn: 'Salva e inizia →', proc_timeout: 'Non sono riuscita a rispondere. Tocca per riprovare.', lz_welcome_voice: 'Ciao! Iniziamo la lezione {n}: {title}. Oggi sono {k} frasi. Ne dico una alla volta: ascolta e ripeti.', lz_correct_tr: 'Giusto! Molto bene!', draft_restored: 'La tua ultima frase è stata recuperata: controllala e inviala.', rep_title: 'Segnala questa risposta', rep_offensive: 'Offensiva o inappropriata', rep_wrong: 'Sbagliata o fuorviante', rep_other: 'Altro motivo', rep_comment_ph: 'Commento (facoltativo)', rep_notice: 'Il testo di questa risposta e la tua ultima frase saranno inviati al team di Parlia per l’analisi. Nessun dato del tuo profilo viene inviato.', rep_send: 'Invia', rep_thanks: 'Grazie. Lo esamineremo.', rep_fail: 'Impossibile inviare ora. Riprova più tardi.', rep_done: 'Segnalata', rep_choose: 'Scegli un motivo.', mic_perm_q: 'Lia ha bisogno del microfono', mic_perm_sub: 'Per ascoltare quello che dici e aiutarti con la pronuncia. Parlia non registra né salva l’audio.', mic_perm_ok: 'Continua', mic_perm_later: 'Non ora', app_version: 'App {v} (codice {c}) · fatta dal sito v{s}', lang_ptbr: 'Portoghese (Brasile)', lang_ptpt: 'Portoghese (Portogallo)', lang_blocked: 'È la tua lingua delle spiegazioni — cambiala nel Profilo', lvls_A0: 'Da zero', lvls_A1: 'Principiante', lvls_A2: 'Elementare', lvls_B1: 'Intermedio', lvls_B2: 'Intermedio avanzato', lvls_C1: 'Avanzato', lvls_C2: 'Padronanza', test_diff: 'Il tuo test ha dato {level}. Aggiornare?', nb_clear: 'Svuota il Quaderno di questa lingua', nb_clear_q: 'Svuotare il Quaderno di {lang}?', nb_clear_sub: 'Gli errori e le frasi salvate di questa lingua saranno cancellati.', nb_clear_yes: 'Svuota', nb_cleared: 'Quaderno di {lang} svuotato.', lvl_A0: 'Comincio da zero', lvl_A1: 'Capisco e uso frasi molto semplici', lvl_A2: 'Parlo della vita quotidiana con frasi brevi', lvl_B1: 'Posso parlare in dettaglio di temi quotidiani', lvl_B2: 'Converso con scioltezza su molti temi', lvl_C1: 'Mi esprimo con facilità, anche al lavoro', lvl_C2: 'Parlo come un madrelingua, con sfumature', goal_travel: 'Viaggiare', goal_abroad: 'Vivere all’estero', goal_work: 'Lavoro', goal_study: 'Studio', goal_family: 'Famiglia e amici', goal_culture: 'Cultura e tempo libero', goal_exam: 'Esame o certificato', goal_none: 'Nessun obiettivo', pf_b_personal: '👤 Personale', pf_b_study: '📚 Studio', pf_b_look: '🎨 Aspetto', pf_b_help: '💬 Contatti e aiuto', contact_btn: '✉️ Scrivi a Parlia', langs_title: 'Lingue', langs_current: 'Stai studiando', langs_more: 'Altre lingue', langs_modes: 'Modalità di pratica', modes_themes: '🎭 Temi', lang_lessons: '{d} lezioni su {total}', lang_nb: '📒 {n} nel Quaderno', lang_new: 'Non ancora iniziata', level_label: 'Livello', goal_label: 'Obiettivo', contact_subject: 'Parlia — contatto', contact_body: 'Scrivi qui il tuo messaggio:', contact_device: 'Dispositivo', contact_version: 'Versione', contact_lang: 'Lingua studiata', contact_ui: 'Lingua dell’interfaccia', level_goal_q: 'Livello e obiettivo per ogni lingua', backup_label: 'Backup (profilo, foto, quaderno, serie, lezioni e test):',
     export_btn: '⬇️ Esporta i miei dati', import_btn: '⬆️ Importa i miei dati', name_required: 'Scrivi il tuo nome', yes_replace: 'Sostituire', yes_update: 'Aggiornare', keep_btn: 'Mantenere',
     lang_es: 'Spagnolo', lang_en: 'Inglese', lang_fr: 'Francese', lang_it: 'Italiano', lang_pt: 'Portoghese', lang_de: "Tedesco",
     nb_title: '📒 Il mio quaderno', nb_sort_recent: 'Più recenti', nb_sort_count: 'Più ripetuti', nb_times: 'Ripetuto {n} volte', tab_errors: 'I miei errori', tab_saved: 'Salvate',
@@ -2754,6 +2754,7 @@ function saveProfile() {
   if (langChanged) { try { store.removeItem(LESSON_KEY); } catch(e) {} }
   try { store.setItem('tutora_profile', JSON.stringify(PROFILE)); } catch(e) {}
   commitNewProfile();
+  supersedeAll(); procSeq++; lastFailedInput = ''; // o perfil mudou (língua nativa, nível…): sem estado pendente
   chatHistory = []; repeatTarget = ""; repeatTries = 0; clearTranscript();
   profileBaseline = null;
   init();
@@ -2973,7 +2974,7 @@ function showView(v) {
   if (prev === 'profile' && v !== 'profile' && uiOverride) { uiOverride = null; applyI18n(); }
   if (prev === 'profile' && v !== 'profile' && PROFILE) applyDisplay(PROFILE); // sai sem salvar: volta ao que está guardado
   window.scrollTo(0, 0);
-  if (v !== 'chat' && prev === 'chat') { stopRecording(); ttsCancel(); }
+  if (v !== 'chat' && prev === 'chat') { stopRecording(); supersedeAll(); ttsCancel('saiu da conversa'); }
   if (v === 'home') renderHome();
   if (v === 'notebook') renderNotebook();
   if (v === 'profile' && PROFILE) fillProfileForm();
@@ -3003,6 +3004,14 @@ function goHome() {
   if (st && st.view && st.view !== 'home') { backPending = true; history.back(); } // o popstate mostra o Início
   else showView('home');
 }
+// Segundo plano (botão início, outra app, ecrã desligado, chamada) e saída da página: para tudo; nada recomeça sozinho.
+function goBackground(why) {
+  stopRecording(); supersedeAll(); ttsCancel(why);
+  if (currentView === 'chat') { removeLoading(); setStatus('ready', lzYourTurnStatus() || t('st_ready_reply')); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') goBackground('segundo plano'); });
+window.addEventListener('pagehide', () => goBackground('pagehide'));
+document.getElementById('status-bar').addEventListener('click', () => retryLastInput());
 window.addEventListener('popstate', (e) => {
   backPending = false;
   if (zeroPopSkip) { zeroPopSkip = false; return; } // entrada da lista retirada ao escolher uma lição
@@ -3134,6 +3143,7 @@ function slowChunks(text) {
 // ── LANGUAGE & TOPIC ──
 function setLang(code) {
   toggleChooserRow(false);
+  supersedeAll(); procSeq++; lastFailedInput = ''; // troca de língua: sem estado pendente
   const l = LANGS.find(x => x.code === code);
   if (!l || l.code === nativeStudyId()) return;
   setStudyId(l.code); applyLangVars();
@@ -3176,6 +3186,7 @@ function setGuided(on) {
 }
 // Recomeça a conversa no tema atual (para entrar ou sair do modo guiado).
 function restartConversation() {
+  supersedeAll();
   exitTest(); exitLesson();
   updateGuidedUI();
   resetConversationExtras();
@@ -3479,6 +3490,7 @@ function clearLessonSession() {
 
 // Abre a lição i. Se houver conversa guardada dessa lição (e resume não for false), retoma-a; senão começa do início.
 function startLesson(i, resume) {
+  supersedeAll();
   exitTest();
   closeZeroForLesson();
   if (currentLesson === null) topicElBeforeLesson = document.querySelector('.topic-pill.active:not(#zero-pill)');
@@ -3495,7 +3507,7 @@ function startLesson(i, resume) {
   if (resume !== false && sess && sess.lesson === i && !sameLang) showToast(t('lang_changed'));
   if (resume !== false && lessonResumable(i) && Array.isArray(sess.history)) {
     restoringLesson = true;
-    lessonState = { pos: sess.st.pos, tries: Number.isInteger(sess.st.tries) ? sess.st.tries : 0, seq: Array.isArray(sess.st.seq) ? sess.st.seq : null };
+    lessonState = { pos: sess.st.pos, tries: Number.isInteger(sess.st.tries) ? sess.st.tries : 0, seq: Array.isArray(sess.st.seq) ? sess.st.seq : null, doneQ: Array.isArray(sess.st.doneQ) ? sess.st.doneQ : [] };
     chatHistory = sess.history.filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string');
     sess.log.forEach(m => {
       if (!m || (m.role !== 'user' && m.role !== 'tutor')) return;
@@ -3512,6 +3524,7 @@ function startLesson(i, resume) {
   greet();
 }
 function exitLesson() {
+  supersedeAll();
   if (currentLesson === null) return;
   currentLesson = null; lessonState = null; lessonRun++;
   document.getElementById('zero-pill').classList.remove('active');
@@ -3825,6 +3838,8 @@ function dlog(id, ev) {
 function ttsCancel(where) {
   if (!where) { try { const l = (new Error().stack || '').split('\n')[2] || ''; where = (l.match(/at (?:Object\.)?([\w$.]+)/) || [])[1] || '?'; } catch(e) { where = '?'; } }
   dlog(0, 'cancel() — ' + where);
+  speakToken++; speakRefs = []; // invalida a fila de falas em curso: as partes seguintes não são ditas
+  if (isSpeaking) { isSpeaking = false; speakStopper = null; avatarState('talking', false); updateBusyUI(); }
   synth.cancel();
 }
 function diagOpen() { const d = document.getElementById('diag-screen'); return !!d && d.style.display !== 'none'; }
@@ -4056,7 +4071,7 @@ function speak(text, onEnd, opts) {
   ttsCancel('speak');
   const token = ++speakToken;
   let parts = voiceParts(text);
-  if (typeof SpeechSynthesisUtterance === 'undefined' || !parts.length) { if (onEnd) onEnd(); return; }
+  if (typeof SpeechSynthesisUtterance === 'undefined' || !parts.length) { dlog(0, parts.length ? 'fala: sem SpeechSynthesis' : 'nada para ler: o texto só tem tradução ou linhas de controlo («' + String(text).slice(0, 60) + '»)'); if (onEnd) onEnd(); return; }
   // Leitura lenta: voz local ou pedaços curtos com pausas (ver slowPlan).
   const sp = parts.some(p => p.slow) ? slowPlan(voiceLocale()) : null;
   if (sp) lastSlowPlan = { path: sp.path, voice: sp.voice ? sp.voice.name : '(padrão)', rate: sp.rate };
@@ -4099,7 +4114,12 @@ function speak(text, onEnd, opts) {
     utt.onstart = () => dlog(id, 'onstart');
     utt.onend = () => { dlog(id, 'onend'); say(i + 1); };
     // Um erro numa parte não cala o resto: regista e passa à parte seguinte.
-    utt.onerror = (e) => { dlog(id, 'onerror: ' + (e && e.error || '?')); if (token === speakToken && !finished) say(i + 1); };
+    utt.onerror = (e) => {
+      const er = e && e.error || '?';
+      dlog(id, 'onerror: ' + er);
+      if (er === 'interrupted' || er === 'canceled') return; // paragem pedida por nós: não avança a fila
+      if (token === speakToken && !finished) say(i + 1);
+    };
     speakRefs.push(utt);
     if (synth.paused) { try { synth.resume(); } catch(e) {} }
     synth.speak(utt);
@@ -4359,6 +4379,7 @@ async function themeTransition() {
 // ── AI ──
 async function greet() {
   if (currentLesson !== null) return greetLesson();
+  if (aiReq.greet && !aiReq.greet.stale) { dlog(0, 'saudação já pedida: não pede outra'); return; }
   if (forcedFocus) { chatFocus = forcedFocus; forcedFocus = null; focusTurns = 0; } else pickFocus();
   setStatus('gold', t('st_preparing'));
   addLoadingMsg();
@@ -4368,7 +4389,7 @@ async function greet() {
     ? `Briefly greet ${PROFILE.name} as Lia, in ${currentLangName}, and start a GUIDED conversation for level ${curLevel()} (CEFR)${lzLowLevel() ? ' (a beginner)' : ' — natural sentences for that level, not beginner sentences'}. The topic of this conversation is: ${themeEn()}. Talk about THIS topic (not another one): start with ONE ${lzLowLevel() ? 'simple closed' : 'open'} question about a concrete, everyday aspect of it. Never ask what ${PROFILE.name} would like to talk about and never mention "free conversation". Follow the GUIDED CONVERSATION rules${lzLowLevel() ? ': a [nat] translation line after EACH sentence and the 2 💭 lines' : ': no translations, and the 2 💭 lines'}. No 📝 or ✅ lines.`
     : `${lzLowLevel() ? `Greet ${PROFILE.name} as Lia, in ${currentLangName}, at level ${curLevel()}: ONE short greeting and ONE simple question about this topic (not another one): ${themeEn()}. Each sentence at most 8 words, basic everyday vocabulary, present tense; do not introduce yourself at length; no 📝 or ✅ lines.` : `Briefly introduce yourself as Lia, in ${currentLangName}, and start the conversation about this topic (not another one): ${themeEn()}. At most 2 short sentences: a warm welcome and one open question (no "A or B?"), with no 📝 or ✅ lines.`}`;
   try {
-    const reply = await busyAI([{ role: 'user', content: prompt }], system);
+    const reply = await busyAI([{ role: 'user', content: prompt }], system, { kind: 'greet' });
     const g = guidedMode ? guidedSplit(reply) : { main: reply, sugg: [] };
     g.main = await ensureGuidedTr(await simplifyForLevel(limitEmoji(g.main)));
     removeLoading(); aiMsgNext = true; addMsg('tutor', g.main); speak(g.main);
@@ -4377,6 +4398,7 @@ async function greet() {
     if (guidedMode) showSuggestions(g.sugg);
   } catch(e) {
     removeLoading();
+    if (e && e.stale) return;
     const fallbacks = {
       es: `¡Hola, ${PROFILE.name}! Soy Lia, tu tutora. ¡Habla cuando quieras y practicamos!`,
       en: `Hello ${PROFILE.name}! I'm Lia, your tutor. Speak whenever you're ready and we'll practise together!`,
@@ -4832,13 +4854,15 @@ function askOriginCard() {
 function greetLesson() {
   if (currentLesson === 2 && (!PROFILE.country || (PROFILE.country === 'other' && !PROFILE.countryOther) || !cityOnly(PROFILE))) { askOriginCard(); return; }
   const i = currentLesson, items = lessonItems(i), steps = lessonSteps(items.length);
-  lessonState = { pos: 0, tries: 0, seq: steps };
+  lessonState = { pos: 0, tries: 0, seq: steps, doneQ: [] };
   updateLessonBanner();
   const stc = isPP(i) ? ppStructure(i) : null;
   const text = (stc ? `[nat] ${t('lz2_intro', { n: lessonNum(i), title: lessonUI(i)[0] })}\n[est] ${stc.t}\n${lzGloss(stc)}\n` : `[nat] ${t('lz_intro', { n: i + 1, title: lessonUI(i)[0], k: items.length })}\n`) + lzStepText(steps[0], items);
   chatHistory = [{ role: 'user', content: `(${PROFILE.name} opened lesson ${i + 1}.)` }, { role: 'assistant', content: text }];
-  addMsg('tutor', text, '', false, text, items[0].t);
-  speak(text, null, { chime: true });
+  // Primeira lição em A0: boas-vindas e instruções faladas na língua das explicações (o texto do ecrã não é lido literalmente).
+  const welcome = i === 0 && lvlRank(curLevel()) === 0 && !isPP(i) ? `[ins] ${t('lz_welcome_voice', { n: 1, title: lessonUI(i)[0], k: items.length })}\n` : '';
+  addMsg('tutor', text, '', false, welcome + text, items[0].t);
+  speak(welcome + text, null, { chime: true });
 }
 
 // O app decide primeiro: resposta igual à esperada → acerto (sem IA); eco de uma fala da Lia → "Essa foi a fala da Lia 🙂".
@@ -4968,6 +4992,7 @@ function processLessonReply(reply, local, why) {
     if ((step.k === 'recall' || step.k === 'chat') && !st.tries) hint = lzPlain(exShow);
     if (step.k === 'create') hint = ex.t;
   }
+  if (advance && result === 'correct' && (step.k === 'recall' || step.k === 'chat')) st.doneQ = (st.doneQ || []).concat([step.k + ':' + step.i]); // pergunta respondida
   if (advance) {
     // Frase que não saiu: volta uma vez para o fim da fase atual ("Vamos treinar essa de novo depois").
     if (requeue && !step.rq) {
@@ -4975,6 +5000,7 @@ function processLessonReply(reply, local, why) {
       steps.splice(j + 1, 0, Object.assign({}, step, { rq: true }));
     }
     st.pos++; st.tries = 0; st.echo = 0;
+    while (steps[st.pos] && (steps[st.pos].k === 'recall' || steps[st.pos].k === 'chat') && (st.doneQ || []).includes(steps[st.pos].k + ':' + steps[st.pos].i)) st.pos++; // não repete a pergunta já respondida
     const nx = steps[st.pos];
     if (!nx) { finished = true; out.push(`[fala] ${t('lz_end')}`, `[ver] ${items.map(x => lzPlain(lzFill(x.t))).join(' · ')}`, `[voz] ${items.map(x => { const v = lzForms(x.t); return lzFill(v ? (v.same ? v.a : v.a + ' ' + v.b) : x.t); }).join(' · ')}`); }
     else { out.push(lzStepText(nx, items, step)); if (nx.k !== 'teach') hint = lzPlain(lzFill(lzExpected(nx, items).t)); }
@@ -5036,6 +5062,14 @@ async function processInput(text) {
   if (currentTest && currentTest.finished) exitTest(); // depois do resultado, a conversa segue normal
   setStatus('gold', t('st_processing'));
   addLoadingMsg();
+  const myProc = ++procSeq, procKind = currentLesson !== null ? 'lesson' : 'conv';
+  const procTimer = setTimeout(() => {
+    if (procSeq !== myProc) return;
+    supersede(procKind); removeLoading();
+    lastFailedInput = text;
+    dlog(0, 'processando há 25 s: pedido cancelado (toque para tentar de novo)');
+    setStatus('error', t('proc_timeout'));
+  }, PROC_TIMEOUT_MS);
   try {
     const inLesson = currentLesson !== null, runAtStart = lessonRun;
     if (inLesson && lessonState && !lessonCompleted && lessonPreCheck(text)) { removeLoading(); return; } // resolvido no app, sem chamar a IA
@@ -5087,6 +5121,8 @@ async function processInput(text) {
     let recent = chatHistory.slice(inLesson ? -40 : -20); // as lições precisam de mais histórico
     while (recent.length && recent[0].role !== 'user') recent = recent.slice(1);
     if (repNote && recent.length && recent[recent.length - 1].role === 'user') recent = recent.slice(0, -1).concat([{ role: 'user', content: recent[recent.length - 1].content + repNote }]);
+    // Perguntas já respondidas (answeredQ, v79): a Lia não volta a fazer a mesma pergunta na conversa.
+    { const lq = !inLesson ? stripTags(answeredQ || '').split('\n').filter(l => /\?/.test(l)).pop() : ''; if (lq && recent.length && recent[recent.length - 1].role === 'user') recent = recent.slice(0, -1).concat([{ role: 'user', content: recent[recent.length - 1].content + `\n(Note for Lia: ${PROFILE.name} already answered your question «${lq.trim().slice(0, 200)}». Do NOT ask it again; ask ONE NEW question.)` }]); }
     // Lição: a mesma resposta à mesma pergunta tem sempre o mesmo resultado (guardado durante a lição).
     const ck = inLesson && lessonState ? lzCacheKey(text) : '', cached = ck && lessonState.cache ? lessonState.cache[ck] : '';
     if (cached) dlog(0, 'lição: resultado guardado (mesma resposta)');
@@ -5096,7 +5132,7 @@ async function processInput(text) {
     if (!inLesson && !cached && precisionOn() && !repeatTarget && !sugMatched && !repNote) {
       const msgs = recent.map(m => ({ role: m.role, content: m.content }));
       const cMsgs = hintNote && msgs.length ? msgs.slice(0, -1).concat([{ role: 'user', content: msgs[msgs.length - 1].content + hintNote }]) : msgs;
-      let [rev, conv] = await Promise.all([reviewSentence(text, intended && intended.t), busyAI(cMsgs, buildSystem() + reviewOverride(PROFILE.name), { tag: 'conversa' }).then(x => x, e => ({ err: e }))]);
+      let [rev, conv] = await Promise.all([reviewSentence(text, intended && intended.t), busyAI(cMsgs, buildSystem() + reviewOverride(PROFILE.name), { tag: 'conversa', kind: 'conv' }).then(x => x, e => ({ err: e }))]);
       if (conv && conv.err) throw conv.err;
       const confused = guidedMode && /🎯\s*CONFUSO/u.test(conv);
       // Parecida com uma sugestão: nunca "não entendi" (sem revisor ou com "não entendi" → a sugestão, como erro do microfone).
@@ -5124,11 +5160,11 @@ async function processInput(text) {
       else if (rev) { reviewed = rev; reply = composeReviewed(rev, conv); dlog(0, `revisor: ${rev.ok ? 'frase certa' : rev.errors.length + ' erro(s)'}`); }
       else reply = await busyAI(msgs, buildSystem()); // falha ou demora do revisor: só o Haiku, como antes
     }
-    if (!reply) reply = cached || await busyAI(inLesson ? [{ role: 'user', content: `${PROFILE.name}'s message: "${text}"` }] : recent.map((m, k) => ({ role: m.role, content: sugMatched && k === recent.length - 1 && m.role === 'user' ? m.content + '\n(Note for Lia: this answer is one of the suggestions you offered, so it is CORRECT. Do NOT correct it: no 📝, ➕, ✅, 💬 or 🗣️ lines; react briefly and continue.)' : hintNote && k === recent.length - 1 && m.role === 'user' ? m.content + hintNote : m.content })), inLesson ? buildLessonSystem() : buildSystem(), inLesson && precisionOn() ? { model: MODEL_REVIEW, maxTokens: 400, timeoutMs: REVIEW_TIMEOUT_MS, fallback: true, tag: 'revisor (lição)' } : undefined);
-    if (!inLesson) dlog(0, `conversa: resposta pronta em ${Date.now() - tAsk} ms`);
+    if (!reply) reply = cached || await busyAI(inLesson ? [{ role: 'user', content: `${PROFILE.name}'s message: "${text}"` }] : recent.map((m, k) => ({ role: m.role, content: sugMatched && k === recent.length - 1 && m.role === 'user' ? m.content + '\n(Note for Lia: this answer is one of the suggestions you offered, so it is CORRECT. Do NOT correct it: no 📝, ➕, ✅, 💬 or 🗣️ lines; react briefly and continue.)' : hintNote && k === recent.length - 1 && m.role === 'user' ? m.content + hintNote : m.content })), inLesson ? buildLessonSystem() : buildSystem(), Object.assign({ kind: inLesson ? 'lesson' : 'conv' }, inLesson && precisionOn() ? { model: MODEL_REVIEW, maxTokens: 400, timeoutMs: REVIEW_TIMEOUT_MS, fallback: true, tag: 'revisor (lição)' } : {}));
+    if (!inLesson) dlog(0, `conversa: resposta pronta em ${Date.now() - tAsk} ms · ${reply.length} caracteres`);
     if (ck && !cached && lessonState) lzCachePut(ck, reply);
     removeLoading();
-    if (inLesson) { if (currentLesson !== null && lessonRun === runAtStart) processLessonReply(reply); return; } // a aluna não saiu nem recomeçou
+    if (inLesson) { if (currentLesson !== null && lessonRun === runAtStart) processLessonReply(reply); else dlog(0, 'resposta da IA descartada: a lição mudou ou fechou (nada é falado)'); return; } // a aluna não saiu nem recomeçou
     const goalMatch = reply.match(/🎯\s*([A-ZÀ-Ú ]+)/u);
     const goal = goalMatch ? goalMatch[1] : '';
     let lines = reply.replace(/🎯\s*[A-ZÀ-Ú ]*/gu, '').split('\n').map(l => l.trimEnd()).filter(l => l.trim() !== '');
@@ -5231,8 +5267,16 @@ async function processInput(text) {
     }
   } catch(e) {
     removeLoading();
+    if (e && e.stale) return; // pedido cancelado (saiu da conversa, mudou de tela, tempo limite): sem mensagem
     setStatus('error', errText(e));
-  }
+  } finally { clearTimeout(procTimer); }
+}
+// Tocar na linha de estado depois de "Não consegui responder": envia de novo a última fala (sem a repetir no histórico).
+function retryLastInput() {
+  if (!lastFailedInput) return; // o pedido que falhou já foi cancelado: não depende de isBusy()
+  const x = lastFailedInput; lastFailedInput = '';
+  setStatus('gold', t('st_processing')); addLoadingMsg();
+  processInput(x);
 }
 
 // Linha na língua nativa com palavras do idioma entre «» ou aspas: cada parte com a sua voz (uma fala por parte).
@@ -5481,7 +5525,7 @@ async function busyAI(messages, system, opts) {
   try {
     if (opts && opts.fallback) { // revisor das lições: se falhar ou demorar, usa o Haiku
       try { return await callAI(messages, system, opts); }
-      catch(e) { dlog(0, `revisor falhou (${e && e.message}): usa o Haiku`); return await callAI(messages, system, { tag: opts.tag }); }
+      catch(e) { if (e && e.stale) throw e; dlog(0, `revisor falhou (${e && e.message}): usa o Haiku`); return await callAI(messages, system, { tag: opts.tag }); }
     }
     return await callAI(messages, system, opts);
   }
@@ -5609,10 +5653,32 @@ function costLines() {
   return ['CUSTOS ESTIMADOS (Haiku US$0,10 / US$0,50 e Sonnet 5.5 US$2 / US$10 por milhão de tokens de entrada / saída):']
     .concat(fmt('Sessão', sessionCost), fmt('Hoje', all[today] || {}), fmt('Mês', mon));
 }
+// Pedidos à IA por tipo ('greet', 'conv', 'lesson'): um pedido novo do mesmo tipo substitui o anterior, e o antigo
+// é cancelado e a resposta descartada (erro "stale", sem mensagem). Assim nada chega à conversa depois de se sair.
+const aiReq = {};
+let procSeq = 0, lastFailedInput = '';
+const PROC_TIMEOUT_MS = 25000;
+function staleErr() { const e = new Error('stale'); e.stale = true; return e; }
+function supersede(kind) { const r = aiReq[kind]; if (!r) return; r.stale = true; try { if (r.ctrl) r.ctrl.abort(); } catch(e) {} delete aiReq[kind]; }
+function supersedeAll() { Object.keys(aiReq).forEach(supersede); }
 async function callAI(messages, system, opts) {
+  opts = opts || {};
+  const kind = opts.kind, reg = kind ? { stale: false, ctrl: null } : null;
+  if (kind) { supersede(kind); aiReq[kind] = reg; }
+  try {
+    const out = await callAIRaw(messages, system, Object.assign({}, opts, { _reg: reg }));
+    if (reg && reg.stale) throw staleErr();
+    return out;
+  } catch(e) {
+    if (reg && reg.stale) throw staleErr();
+    throw e;
+  } finally { if (reg && aiReq[kind] === reg) delete aiReq[kind]; }
+}
+async function callAIRaw(messages, system, opts) {
   opts = opts || {};
   const model = opts.model || MODEL_FAST, t0 = Date.now();
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  if (opts._reg) opts._reg.ctrl = ctrl;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), opts.timeoutMs || AI_TIMEOUT_MS) : null;
   const body = JSON.stringify({ model, max_tokens: opts.maxTokens || 1024, thinking: model === MODEL_REVIEW ? { type: 'between_tools' } : { type: 'disabled' }, system: systemBlocks(system, opts.cache), messages });
   let data;
