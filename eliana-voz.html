@@ -918,7 +918,7 @@ function profileCard(id) {
   setTimeout(() => { s.classList.add('hide'); setTimeout(() => s.remove(), 400); }, 1000);
 })();
 // Versão do app (fim da tela Perfil). Atualizada sozinha a cada commit que mexe neste arquivo (hook .git/hooks/pre-commit).
-const APP_VERSION = 95, APP_DATE = '2026-11-26';
+const APP_VERSION = 96, APP_DATE = '2026-11-26';
 let currentLang = 'es', currentLangName = 'Spanish', currentLocale = 'es-ES';
 // Teste de nível: uma pergunta que pede o nome (6 idiomas) perde essa frase; sem outra pergunta, fica "De onde você é?".
 const NAME_Q = /what'?s your name|what is your name|c[oó]mo te llamas|c[oó]mo se llama|cu[aá]l es tu nombre|comment tu t[’']?\s?appelles|comment vous vous appelez|comment vous appelez|comment t[’']?appelles[- ]tu|tu t[’']appelles comment|quel est ton (?:pr[ée])?nom|come ti chiami|come si chiama|qual [eè] il tuo nome|wie hei(?:ß|ss)t du|wie hei(?:ß|ss)en sie|wie ist dein name|como (?:voc[eê] )?se chama|como te chamas|qual [eé] (?:o )?(?:seu|teu) nome/i;
@@ -1066,6 +1066,7 @@ const TYPICAL = {
 
 // Textos no idioma estudado (falados pela tutora).
 const TARGET_TXT = {
+  offTopic: { es: 'No te entendí, ¿puedes repetir?', en: 'I didn’t understand, can you repeat?', fr: 'Je n’ai pas compris, tu peux répéter ?', it: 'Non ho capito, puoi ripetere?', pt: 'Não entendi, você pode repetir?', de: 'Ich habe dich nicht verstanden, kannst du das wiederholen?' },
   ask:    { es: 'Repite conmigo 🔁', en: 'Repeat after me 🔁', fr: 'Répète avec moi 🔁', it: 'Ripeti con me 🔁', pt: 'Repita comigo 🔁', de: "Sprich mir nach 🔁" },
   rep:    { es: 'Repite:', en: 'Repeat:', fr: 'Répète :', it: 'Ripeti:', pt: 'Repita:', de: "Wiederhole:" },
   canSay: { es: 'Puedes decir:', en: 'You can say:', fr: 'Tu peux dire :', it: 'Puoi dire:', pt: 'Você pode dizer:', de: "Du kannst sagen:" },
@@ -1925,7 +1926,7 @@ const BETTER = {
   pt: (a, b) => `Melhor dizer: ${b}. E não: ${a}.`
 };
 // Textos da tutora em português de Portugal (quando se estuda essa variante).
-const TARGET_TXT_PTPT = { ask: 'Repete comigo 🔁', rep: 'Repete:', canSay: 'Podes dizer:', sayFull: 'Diz antes assim:', again: 'Podes dizer outra vez?', great: 'És espetacular!', sayEx: 'Quero comprar uma t-shirt.', good: 'Muito bem!', correct: 'Certo! Muito bem!' };
+const TARGET_TXT_PTPT = { offTopic: 'Não percebi, podes repetir?', ask: 'Repete comigo 🔁', rep: 'Repete:', canSay: 'Podes dizer:', sayFull: 'Diz antes assim:', again: 'Podes dizer outra vez?', great: 'És espetacular!', sayEx: 'Quero comprar uma t-shirt.', good: 'Muito bem!', correct: 'Certo! Muito bem!' };
 function tgt(key) {
   if (currentLang === 'pt' && ptIsPT() && TARGET_TXT_PTPT[key]) return TARGET_TXT_PTPT[key];
   return TARGET_TXT[key][currentLang] || TARGET_TXT[key].es;
@@ -3684,6 +3685,7 @@ function celebrateLesson(i) {
 // ── SPEECH RECOGNITION ──
 let repeatTarget = '', repeatTries = 0;
 let wantRecording = false, sendOnEnd = false, finalText = '', sessionParts = [], interimText = '';
+let segAll = []; // segmentos reconhecidos desde o toque no microfone: vão separados à IA (o texto da tela é junto)
 // Registo da fala para o Diagnóstico: início da escuta, pedaços reconhecidos, reinícios, fim, erros e para onde foi
 // o texto. Últimas 30 ocorrências, no localStorage (sobrevive a um fecho do app). slog também é usada pela ponte nativa.
 const SPEECH_LOG_KEY = 'parlia_fala_log', DRAFT_KEY = 'parlia_rascunho';
@@ -3759,6 +3761,7 @@ function initRecognition() {
     lastRecogEnd = Date.now(); dlog(0, 'microfone: onend');
     const st = sessionText();
     finalText = [finalText, st, interimText].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    segAll = segAll.concat(segParts(sessionParts), interimText.trim() ? [interimText.trim()] : []);
     sessionParts = []; interimText = '';
     if (wantRecording) {
       dlog(0, 'microfone: start() (reinício)'); slog('reinício (texto até agora: «' + finalText.slice(-60) + '»)');
@@ -3770,9 +3773,10 @@ function initRecognition() {
     if (sendOnEnd) {
       sendOnEnd = false;
       const text = finalText.replace(/\s+/g, ' ').trim();
+      const segs = segAll.slice(); segAll = [];
       finalText = '';
       clearDraft();
-      if (text) { slog('fim → enviado à Lia (' + (currentTest ? 'teste' : currentLesson !== null ? 'lição' : guidedMode ? 'guiada' : 'livre') + '): «' + text + '»'); handleUserSpeech(text); }
+      if (text) { slog('fim → enviado à Lia (' + (currentTest ? 'teste' : currentLesson !== null ? 'lição' : guidedMode ? 'guiada' : 'livre') + '): «' + text + '»'); handleUserSpeech(text, segs); }
       else { slog('fim sem texto → "não ouvi nada"'); setStatus('ready', t('st_nothing')); }
     }
   };
@@ -3788,7 +3792,7 @@ function startRecording() {
   hideSuggestions(); // a aluna começou a falar: as sugestões fecham
   if (!recognition) initRecognition();
   if (!recognition) return;
-  finalText = ''; sessionParts = []; interimText = '';
+  finalText = ''; sessionParts = []; interimText = ''; segAll = [];
   wantRecording = true; sendOnEnd = false; isRecording = true;
   slog('toque no microfone (' + (currentLesson !== null ? 'lição' : guidedMode ? 'guiada' : 'livre') + ')');
   setMicUI(true);
@@ -3799,7 +3803,7 @@ function startRecording() {
 
 function cancelRecording() {
   wantRecording = false; sendOnEnd = false; isRecording = false;
-  finalText = ''; sessionParts = []; interimText = '';
+  finalText = ''; sessionParts = []; interimText = ''; segAll = [];
   dlog(0, 'microfone: abort() (cancelar)'); slog('cancelado pela aluna'); clearDraft();
   try { if (recognition) recognition.abort(); } catch(e) {}
   setMicUI(false);
@@ -3815,7 +3819,7 @@ function finishRecording() {
 
 function stopRecording() {
   wantRecording = false; sendOnEnd = false; isRecording = false;
-  finalText = ''; sessionParts = []; interimText = '';
+  finalText = ''; sessionParts = []; interimText = ''; segAll = [];
   setMicUI(false);
   if (!isSpeaking) setStatus('ready', t('st_ready'));
   try { if (recognition) recognition.abort(); } catch(e) {}
@@ -4235,8 +4239,10 @@ Check word by word: articles and partitives (French after a negation: «je n'ach
 In a conversation you correct only real ERRORS. A correct answer in another plausible tense is NOT an error (e.g. to «Tu fais tes courses au supermarché ?», «Oui, j'ai fait mes courses au supermarché» is fine: ok = true). Tense and mood matter only when the other form is wrong or changes the meaning (e.g. to «Qu'est-ce que tu aimerais faire là-bas ?» the answer needs «J'aimerais + infinitive», never the past tense).
 A correct form of the other variant of the language is NOT a mistake. Never correct style, never add information, never change the meaning.
 Reply ONLY with this JSON, nothing else:
-{"understood": true | false, "complete": true | false, "ok": true | false, "likely_mishearing": true | false, "corrected": "…", "errors": [{"wrong": "…", "right": "…", "why": "…"}], "pron": "…"}
+{"understood": true | false, "related": true | false, "complete": true | false, "ok": true | false, "likely_mishearing": true | false, "corrected": "…", "errors": [{"wrong": "…", "right": "…", "why": "…"}], "pron": "…"}
 - understood: true whenever the meaning is clear, EVEN WITH GRAMMAR MISTAKES (e.g. «ich arbeiten allein» → understood true, error «arbeiten» → «arbeite»; «je suis allé au marché hier et achète du pain» → understood true). false ONLY if the message is not a sentence you can understand as an answer (a single random word such as «violet», noise, words that make no sense together); then everything else is irrelevant.
+- A SHORT answer that correctly answers the question Lia asked is COMPLETE and OK (e.g. «sí, por la mañana» to «¿Tomas café solo por la mañana?», «solo» to «¿Con quién tomas café?»): do NOT ask for a full sentence. complete=false only when the sentence is cut off in the middle of a phrase (it ends with an article, a preposition or a conjunction).
+- related: false if the message does not answer or relate to the question Lia just asked (e.g. a voice from a TV, someone else talking, unrelated words); then understood must be false.
 - complete: false if the sentence stops in the middle (e.g. «j'ai acheté du pain et de la»); then "corrected" = a natural COMPLETE version of it, keeping ${N}'s words (e.g. «J'ai acheté du pain et du lait.»).
 - ok: true ONLY if the sentence is understood, complete and has no real error.
 - likely_mishearing: true if the difference between what was heard and the right sentence is most probably the MICROPHONE hearing similar sounds (e.g. «oui je l'ai» for «Oui, du lait.», «j'ai beau» for «j'ai bu»), not a grammar or vocabulary error (e.g. «insulté» for «acheté» is NOT a mishearing).
@@ -4250,10 +4256,10 @@ Reply ONLY with this JSON, nothing else:
       .filter(e => e.wrong && e.right && lzNorm(e.wrong) !== lzNorm(e.right)).slice(0, 3);
     const corrected = String(j.corrected || '').trim();
     // Com uma correção proposta, a frase foi entendida (um erro de gramática nunca é "não entendi").
-    const understood = j.understood !== false || errors.length > 0 || (!!corrected && lzNorm(corrected) !== lzNorm(text)), complete = j.complete !== false;
+    const understood = j.related !== false && (j.understood !== false || errors.length > 0 || (!!corrected && lzNorm(corrected) !== lzNorm(text))), complete = j.complete !== false;
     const mishear = j.likely_mishearing === true && !!corrected && lzNorm(corrected) !== lzNorm(text);
     const ok = understood && complete && !mishear && (j.ok === true || !errors.length);
-    return { understood, complete, mishear, ok, corrected: ok ? '' : (corrected || text), errors: ok || mishear ? [] : errors, pron: String(j.pron || '').trim() };
+    return { understood, complete, mishear, ok, related: j.related !== false, corrected: ok ? '' : (corrected || text), errors: ok || mishear ? [] : errors, pron: String(j.pron || '').trim() };
   } catch(e) { dlog(0, 'revisor falhou ou demorou (' + (e && e.message) + '): só o Haiku'); return null; }
 }
 // Com o revisor, o Haiku só continua a conversa: não avalia nem corrige.
@@ -4327,7 +4333,8 @@ async function showPendingCont(prefix) {
   return true;
 }
 // Frase não entendida: "Tu peux le redire ?" (com tradução na guiada); 2.ª vez seguida na guiada, uma frase pronta.
-async function notUnderstood() {
+async function notUnderstood(off) {
+  if (off) { const m = await ensureGuidedTr(tgt('offTopic')); chatHistory.push({ role: 'assistant', content: m }); addMsg('tutor', m); speak(m, null, { chime: guidedMode }); if (guidedMode && turnSuggestions.length) showSuggestions(turnSuggestions); return; }
   if (offered) return moveOn(); // já ofereceu a frase: nunca um 3.º "não entendi"
   if (guidedMode && ++guidedConfused >= 2 && turnSuggestions[0]) { guidedConfused = 0; offerPhrase(turnSuggestions[0], turnSuggestions); return; }
   if (!guidedMode) guidedConfused = 0;
@@ -5027,8 +5034,21 @@ function processLessonReply(reply, local, why) {
   }
 }
 
-async function handleUserSpeech(text) {
+// Segmentos de uma mesma fala (sem repetições de prefixo), para a IA: a negação vem como resposta e a frase seguinte como nova fala.
+function segParts(parts) { const a = (parts || []).map(s => String(s || '').trim()).filter(Boolean); return a.filter((p, i) => !(a[i + 1] && a[i + 1].toLowerCase().startsWith(p.toLowerCase()))); }
+const NEG_START = /^\s*(no|non|nein|não|nao|nicht)\b/i;
+function segTurnText(segs) {
+  const parts = segParts(segs), N = PROFILE.name, L = currentLangName;
+  const numbered = parts.map((p, i) => (i + 1) + '. ' + p).join('\n');
+  const rule = NEG_START.test(parts[0] || '') && parts.length > 1
+    ? 'Part 1 is a NEGATIVE answer to your last question. Part 2 onwards is a NEW message from ' + N + ': answer it normally. If the negation and a later part contradict each other, first confirm briefly in ' + L + ' (e.g. «¿No lo tomas? ¿Entonces qué te gusta?»), then go on.'
+    : 'Read all the parts as ONE turn, with the pauses between them.';
+  return numbered + '\n(Note for Lia: ' + N + ' spoke in ' + parts.length + ' parts with a pause between them. ' + rule + ')';
+}
+let turnSegs = null; // { text, segs }: a fala da conversa com pausas; processInput troca a mensagem por esta versão separada
+async function handleUserSpeech(text, segs) {
   if (!text.trim()) return;
+  turnSegs = segs && segParts(segs).length > 1 ? { text, segs } : null;
   // Lição concluída: o que se diz ou escreve já não é avaliado; mostra outra vez as opções.
   if (currentLesson !== null && lessonCompleted) { if (lessonDoneShown) updateDoneBar(); setStatus('ready', t('st_ready')); return; }
   // As sugestões que a própria Lia mostrou são respostas certas: se a resposta bater com uma delas, não há correção.
@@ -5059,6 +5079,9 @@ async function sendText() {
 }
 
 async function processInput(text) {
+  let aiTurn = '';
+  if (turnSegs && turnSegs.text === text && currentLesson === null) { aiTurn = segTurnText(turnSegs.segs); const lu = chatHistory[chatHistory.length - 1]; if (lu && lu.role === 'user') lu.content = aiTurn; }
+  turnSegs = null;
   if (currentLesson === null && !repeatTarget) answeredQ = (chatHistory.slice(0, -1).reverse().find(m => m.role === 'assistant') || {}).content || '';
   // Teste de nível: as respostas não são corrigidas nem enviadas à IA uma a uma.
   if (currentTest && !currentTest.finished) { handleTestAnswer(text); return; }
@@ -5135,7 +5158,7 @@ async function processInput(text) {
     if (!inLesson && !cached && precisionOn() && !repeatTarget && !sugMatched && !repNote) {
       const msgs = recent.map(m => ({ role: m.role, content: m.content }));
       const cMsgs = hintNote && msgs.length ? msgs.slice(0, -1).concat([{ role: 'user', content: msgs[msgs.length - 1].content + hintNote }]) : msgs;
-      let [rev, conv] = await Promise.all([reviewSentence(text, intended && intended.t), busyAI(cMsgs, buildSystem() + reviewOverride(PROFILE.name), { tag: 'conversa', kind: 'conv' }).then(x => x, e => ({ err: e }))]);
+      let [rev, conv] = await Promise.all([reviewSentence(aiTurn || text, intended && intended.t), busyAI(cMsgs, buildSystem() + reviewOverride(PROFILE.name), { tag: 'conversa', kind: 'conv' }).then(x => x, e => ({ err: e }))]);
       if (conv && conv.err) throw conv.err;
       const confused = guidedMode && /🎯\s*CONFUSO/u.test(conv);
       // Parecida com uma sugestão: nunca "não entendi" (sem revisor ou com "não entendi" → a sugestão, como erro do microfone).
@@ -5147,7 +5170,7 @@ async function processInput(text) {
       }
       if (rev && rev.understood) offered = null;
       if (guidedMode && /🎯\s*CONFUSO/u.test(conv) && !(rev && rev.understood)) reply = conv; // a Lia não entendeu: pergunta de novo, sem correção
-      else if (rev && !rev.understood) { removeLoading(); dlog(0, 'revisor: frase não entendida'); await notUnderstood(); return; }
+      else if (rev && !rev.understood) { removeLoading(); dlog(0, rev.related === false ? 'revisor: fala sem relação com a pergunta (não é erro)' : 'revisor: frase não entendida'); await notUnderstood(rev.related === false); return; }
       else if (rev && (!rev.complete || rev.mishear)) {
         // Frase incompleta: "Quase! Termine a frase:"; microfone (sons parecidos): "Quase! O certo é:" + dica 🗣️. Sem 📝 nem "C'est juste".
         removeLoading();
@@ -5426,6 +5449,7 @@ If a word makes no sense but sounds like the right word (e.g. "mi tía ha ido bi
 LETTERS, ACRONYMS, NUMBERS AND SIZES said aloud (e.g. "ex el", "doble ex", "ese eme") are transcription glitches: NEVER correct them as grammar. Understand what ${N} meant (e.g. "ex el" = XL) and teach how to say it in ${L} in a 🗣️ line, with the explanation in ${EX} (e.g. for Spanish: XL = "equis ele").
 IF ${N} CORRECTS A PIECE OF INFORMATION (e.g. "no, es XXL", "no, quise decir el martes"): accept the new information naturally and carry on. Do NOT say "${tgt('correct')}" and do NOT correct that clarification.
 WHOLE SENTENCE IN THE NATIVE LANGUAGE: if ${N} says a whole sentence in ${NI.short}, that is NOT a mistake: do not use 📝 or ✅. Reply only with one line starting with 💬 that says that sentence in ${L}, simple and at ${N}'s level. E.g.: 💬 ${tgt('sayEx')}
+SHORT CORRECT ANSWERS: an answer shorter than a sentence that correctly answers the question asked is CORRECT: do not correct it and do not ask for a full sentence (e.g. «sí, por la mañana» to «¿Tomas café solo por la mañana?»; «solo» to «¿Con quién tomas café?»).
 WHAT TO CORRECT: only FORM — grammar, conjugation, agreement, pronouns, prepositions, false friends, words in ${NI.short}, words that do not exist in ${L} or a ${L} word with a different meaning from the one ${N} wants. NEVER change the meaning of what ${N} said and never add information.
 EVERY MESSAGE WITH A REAL MISTAKE GETS A 📝 LINE. Check every message word by word, also long ones. If there are several mistakes, choose the most important for the 📝 line, in this order of priority: 1) false friends, 2) words in ${NI.short} or that do not exist in ${L}, 3) conjugation and agreement, 4) pronouns (missing object or reflexive pronoun), 5) prepositions. Silently rephrasing the sentence correctly in your reply or in the ✅ line WITHOUT a 📝 line is NOT a correction and is forbidden: if your ✅ sentence differs from what ${N} said, there MUST be a 📝 line.
 EXTRA MISTAKES: if the same message has more real mistakes, add up to 2 more lines starting with ➕, in the same format as 📝 (➕ wrong part → right part · one sentence of at most 12 words in ${EX} · optional longer explanation). They are not shown in the conversation: they are only saved in ${N}'s notebook to review later.
