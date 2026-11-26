@@ -918,7 +918,7 @@ function profileCard(id) {
   setTimeout(() => { s.classList.add('hide'); setTimeout(() => s.remove(), 400); }, 1000);
 })();
 // Versão do app (fim da tela Perfil). Atualizada sozinha a cada commit que mexe neste arquivo (hook .git/hooks/pre-commit).
-const APP_VERSION = 94, APP_DATE = '2026-11-25';
+const APP_VERSION = 95, APP_DATE = '2026-11-26';
 let currentLang = 'es', currentLangName = 'Spanish', currentLocale = 'es-ES';
 // Teste de nível: uma pergunta que pede o nome (6 idiomas) perde essa frase; sem outra pergunta, fica "De onde você é?".
 const NAME_Q = /what'?s your name|what is your name|c[oó]mo te llamas|c[oó]mo se llama|cu[aá]l es tu nombre|comment tu t[’']?\s?appelles|comment vous vous appelez|comment vous appelez|comment t[’']?appelles[- ]tu|tu t[’']appelles comment|quel est ton (?:pr[ée])?nom|come ti chiami|come si chiama|qual [eè] il tuo nome|wie hei(?:ß|ss)t du|wie hei(?:ß|ss)en sie|wie ist dein name|como (?:voc[eê] )?se chama|como te chamas|qual [eé] (?:o )?(?:seu|teu) nome/i;
@@ -4419,6 +4419,9 @@ async function greet() {
 function lzNI() { return NATIVES[getNative(PROFILE)]; }
 function lzLangName() { return lzNI().group === 'en' ? langUI(currentLang) : langUI(currentLang).toLowerCase(); }
 // "Repita comigo" sempre na língua nativa (com "com os seus dados" quando a frase tem "…").
+// Expressão de "a tua vez" no idioma estudado (fim de cada pergunta de LEMBRAR e CRIAR).
+const TURN_WORD = { es: '¡Te toca!', en: 'Your turn!', fr: 'À toi !', it: 'Tocca a te!', de: 'Du bist dran!', pt: 'Sua vez!', ptpt: 'É a tua vez!' };
+function lzTurnWord() { return TURN_WORD[SID()] || TURN_WORD.en; }
 function lzRepeat(it) { return lzNI().repeatEx + (it.t.includes('…') && !it.fillShow ? ' ' + t('lz_fill') : ''); }
 // Pergunta LEMBRAR: só na língua nativa e sem a frase a lembrar ("Como se diz "tchau" em francês?").
 // Pergunta de LEMBRAR para as frases que SÃO perguntas (Do zero, pelo emoji = sentido): o que a aluna tem de fazer.
@@ -4521,8 +4524,8 @@ function lzTurn(items, n) { return lessonScene(currentLesson, n, items); }
 // Texto do pedido de um passo (o app escreve tudo): ENSINAR, LEMBRAR ou fala da Lia na mini-conversa.
 function lzStepText(step, items, prev) {
   if (step.k === 'teach') { const it = items[step.i]; return `[lbl] ${t('lz_new_phrase', { n: step.i + 1, k: items.length })}\n` + (it.e ? `[img] ${it.e}\n` : '') + `[pausa]\n${lzAlvo(it.fillShow ? lzFill(it.t) : it.t)}\n${lzAlvo(it.fillShow ? lzFill(it.t) : it.t, true)}\n${lzGloss(it)}\n[ins] ${lzRepeat(it)}.`; }
-  if (step.k === 'recall') return (prev && prev.k === 'teach' ? `[nat] ${t('lz_recall_intro')}\n` : '') + `[ins] ${items[step.i].e ? items[step.i].e + ' ' : ''}${lzRecallQ(items[step.i])}`;
-  if (step.k === 'create') { const c = ppCreate(currentLesson, step.i); return (prev && prev.k !== 'create' ? `[nat] ${t('lz_create_intro')}\n` : '') + `[ins] ✍️ ${c.q.g}`; }
+  if (step.k === 'recall') return (prev && prev.k === 'teach' ? `[nat] ${t('lz_recall_intro')}\n` : '') + `[ins] ${items[step.i].e ? items[step.i].e + ' ' : ''}${lzRecallQ(items[step.i])}\n[alvo] ${lzTurnWord()}`;
+  if (step.k === 'create') { const c = ppCreate(currentLesson, step.i); return (prev && prev.k !== 'create' ? `[nat] ${t('lz_create_intro')}\n` : '') + `[ins] ✍️ ${c.q.g}\n[alvo] ${lzTurnWord()}`; }
   const tn = lzTurn(items, step.i);
   const task = chatTask(currentLesson, step.i, tn.lia.t, tn.ans);
   return (prev && prev.k !== 'chat' ? `[nat] ${t('lz_chat_intro')}\n` : '') + `[alvo] ${tn.lia.t}\n${lzGloss(tn.lia)}` + (task ? `\n[ins] 👉 ${task}` : '');
