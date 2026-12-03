@@ -87,6 +87,18 @@ App de conversação para praticar idiomas (espanhol, inglês, francês, italian
 - **Aula no topo** (C4): a faixa da lição diz "Aula n/12 · título" (`lesson_word`); o idioma e os modos já ficam escondidos no modo foco.
 - **Teste**: `smoke/make95.js` (B1–B3, com o microfone nativo simulado) e `smoke/make96.js` (C3 e C5). Regressões: `make94`, `make92`, `make93`.
 
+## Progresso das lições, Caderno, teste e diagnóstico (branch correcoes-fala, v98)
+- **Progresso** (`tutora_zero`, por pessoa): `done` (índices concluídos), `current` (lição em andamento), `rec` (`{ índice: { date, hits, total } }`: data da última conclusão, passos certos à 1.ª tentativa e total de passos; `markLessonDone`, `lessonStepCount`) e `ppOpen` (Primeiros passos abertos por escolha da aluna). `zeroLang()` devolve tudo; `zeroSave` grava.
+- **Continuar** (`curLessonIdx`, `renderZero`, `renderHome`): vem de `current` gravado, nunca de `currentLesson`. Uma lição concluída só volta a aparecer se houver conversa guardada (refazer). O rótulo "Continuar: Lição N · passo X de Y" usa `pos` e a sequência gravada (`st.seq`, com as frases reenfileiradas): a mesma contagem da aula retomada.
+- **Sair da lição para o Início** (`leaveLessonToHome`): a lição fica guardada e a tela é limpa. Abrir a lista de dentro de uma lição não mexe em `currentLesson` (a lição continua aberta por baixo).
+- **Concluída**: `pickLesson` pergunta "Concluída — quer refazer?"; ao refazer, a data e os acertos anteriores ficam até a nova conclusão.
+- **Caderno de lição** (`lessonErrRec`): cada tentativa errada (exceto CRIAR) grava `{ src: 'lesson', lesson, asked, wrong, right, why }`; o mesmo erro aumenta `count` (`nbAdd`). O Caderno agrupa por lição e tem "Refazer" (`startLesson(i, false)`).
+- **Teste de nível**: `exitTest` avisa "O resultado não foi guardado…" se a aluna saiu antes de `done`; `showView` encerra o teste ao sair da conversa.
+- **Primeiros passos** (`ppUnlocked`): só com o Do zero concluído ou com `ppOpen` ("Avançar mesmo assim"). O nível sozinho não libera.
+- **Diagnóstico**: `dlog` "Início:" e "Lista:" com idioma, perfil, lições concluídas e contador, para comparar com a tela.
+- **Testes**: roteiro de sete fases com recarregamento (fora do repositório), mais regressão `make94`, `make95` e `make96`.
+- **Fora desta versão**: limpar `currentLesson` ao concluir (a barra de conclusão ainda depende dele); "Refazer" de uma frase só; erros do CRIAR no Caderno; teste de falha de voz.
+
 ## App nativo (Capacitor) — v90, 20/11/2026 (substitui o TWA)
 - **Projeto** (fora do repositório): `C:\Users\HP 840 G1\parlia-app` — Capacitor 8.6 (Java 21 em `.bubblewrap\jdk\jdk-21.0.13.1+2`, Android SDK de `.bubblewrap\android_sdk`, compile/target 36, minSdk 24). Mesmo pacote `com.luzemmovimento.parlia`, mesma chave de upload e cofre. Cópia dos arquivos de configuração (sem segredos) em `app/` do repositório. O projeto TWA (`parlia-android`) fica arquivado; o `assetlinks.json` já não é preciso (fica, inofensivo).
 - **Um só código**: `copiar-site.js` copia o `eliana-voz.html` (como `www/index.html`), `parlia-nativo.js`, `privacidade.html`, letras e imagens do repositório e escreve `window.PARLIA_APP = { version, code, site }` (versão do app de `versao-app.json` e a `APP_VERSION` do site); também põe `versionCode`/`versionName` no `android/app/build.gradle`. **O código vai dentro do app: mudanças no site só chegam ao app com um build novo.**
