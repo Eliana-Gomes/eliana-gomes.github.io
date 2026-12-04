@@ -815,7 +815,7 @@
   </div>
   <div class="send-confirm" id="send-confirm">
     <button class="sc-x" onclick="discardPending()" aria-label="✕">✕</button>
-    <input class="sc-text" id="sc-text" type="text" autocomplete="off" enterkeyhint="send" aria-label="Transcrição" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmSend();}">
+    <input class="sc-text" id="sc-text" type="text" autocomplete="off" enterkeyhint="send" aria-label="Transcrição" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmSend();}" onchange="this.value=lzDigitsToWords(this.value)">
     <button class="sc-go" onclick="confirmSend()" aria-label="➤">➤</button>
   </div>
   <div class="mic-label" id="mic-label"></div>
@@ -932,7 +932,7 @@ function profileCard(id) {
   setTimeout(() => { s.classList.add('hide'); setTimeout(() => s.remove(), 400); }, 1000);
 })();
 // Versão do app (fim da tela Perfil). Atualizada sozinha a cada commit que mexe neste arquivo (hook .git/hooks/pre-commit).
-const APP_VERSION = 100, APP_DATE = '2026-12-04';
+const APP_VERSION = 101, APP_DATE = '2026-12-04';
 let currentLang = 'es', currentLangName = 'Spanish', currentLocale = 'es-ES';
 // Teste de nível: uma pergunta que pede o nome (6 idiomas) perde essa frase; sem outra pergunta, fica "De onde você é?".
 const NAME_Q = /what'?s your name|what is your name|c[oó]mo te llamas|c[oó]mo se llama|cu[aá]l es tu nombre|comment tu t[’']?\s?appelles|comment vous vous appelez|comment vous appelez|comment t[’']?appelles[- ]tu|tu t[’']appelles comment|quel est ton (?:pr[ée])?nom|come ti chiami|come si chiama|qual [eè] il tuo nome|wie hei(?:ß|ss)t du|wie hei(?:ß|ss)en sie|wie ist dein name|como (?:voc[eê] )?se chama|como te chamas|qual [eé] (?:o )?(?:seu|teu) nome/i;
@@ -3862,8 +3862,31 @@ function startRecording() {
 
 // Fala pendente de confirmação (C3): só vai para a Lia quando a aluna toca em ➤.
 let pendingSend = null;
+// Palavras (com acentos) de 0 a 20 para mostrar a transcrição com dígitos convertidos (a comparação usa LZ_NUMS, sem acentos).
+const LZ_DIG_WORDS = {
+  fr: ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'],
+  es: ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte'],
+  pt: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove', 'vinte'],
+  ptpt: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezasseis', 'dezassete', 'dezoito', 'dezanove', 'vinte'],
+  en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'],
+  it: ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici', 'diciassette', 'diciotto', 'diciannove', 'venti'],
+  de: ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn', 'zwanzig']
+};
+// Dígitos da transcrição → palavras no idioma da aula: "012 4 5" → "zéro un deux quatre cinq". Número de até 2 dígitos (0–20)
+// vira uma palavra; dígitos colados (3 ou mais) viram uma palavra por dígito. Palavras que não são dígitos ficam como estão.
+function lzDigitsToWords(text) {
+  const key = currentLang === 'pt' && ptIsPT() ? 'ptpt' : currentLang;
+  const list = LZ_DIG_WORDS[key] || LZ_DIG_WORDS.en;
+  return String(text || '').split(/\s+/).filter(Boolean).map(tok => {
+    const m = tok.match(/^(\d+)([^\d]*)$/);
+    if (!m) return tok;
+    const d = m[1], tail = m[2];
+    if (d.length <= 2 && +d <= 20) return list[+d] + tail;
+    return d.split('').map((c, i, a) => list[+c] + (i === a.length - 1 ? tail : '')).join(' ');
+  }).join(' ');
+}
 function showSendConfirm(text) {
-  document.getElementById('sc-text').value = text; // editável: a aluna corrige antes de enviar
+  document.getElementById('sc-text').value = lzDigitsToWords(text); // editável: mostra palavras; a aluna corrige antes de enviar
   document.getElementById('send-confirm').classList.add('show');
   setStatus('gold', t('sc_status'));
   updateBusyUI();
@@ -3872,7 +3895,7 @@ function hideSendConfirm() { document.getElementById('send-confirm').classList.r
 function confirmSend() {
   const p = pendingSend; pendingSend = null; hideSendConfirm();
   if (!p) return;
-  const typed = document.getElementById('sc-text').value.trim(); // o texto corrigido é o que se envia
+  const typed = lzDigitsToWords(document.getElementById('sc-text').value).trim(); // o texto corrigido é o que se envia (dígitos viram palavras)
   if (!typed) { slog('fala vazia depois da correção: nada enviado'); setStatus('ready', t('st_ready')); return; }
   const edited = typed !== String(p.text).trim();
   if (edited) slog('transcrição corrigida pela aluna antes de enviar');
