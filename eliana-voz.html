@@ -366,7 +366,7 @@
   .chat-dock .mic-label { font-size: 0.74rem; }
   .send-confirm { display: none; align-items: center; justify-content: center; gap: 12px; }
   .send-confirm.show { display: flex; }
-  .send-confirm .sc-text { flex: 1; min-width: 0; font-size: 0.9rem; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .send-confirm .sc-text { flex: 1; min-width: 0; font-size: 0.95rem; text-align: center; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; }
   .send-confirm .sc-x, .send-confirm .sc-go { width: 52px; height: 52px; border-radius: 50%; border: 2px solid; font-size: 1.35rem; cursor: pointer; flex: none; }
   .send-confirm .sc-x { background: var(--surface); border-color: var(--err); color: var(--err); }
   .send-confirm .sc-go { background: #2E9E5B; border-color: #2E9E5B; color: #fff; }
@@ -815,7 +815,7 @@
   </div>
   <div class="send-confirm" id="send-confirm">
     <button class="sc-x" onclick="discardPending()" aria-label="✕">✕</button>
-    <span class="sc-text" id="sc-text"></span>
+    <input class="sc-text" id="sc-text" type="text" autocomplete="off" enterkeyhint="send" aria-label="Transcrição" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmSend();}">
     <button class="sc-go" onclick="confirmSend()" aria-label="➤">➤</button>
   </div>
   <div class="mic-label" id="mic-label"></div>
@@ -932,7 +932,7 @@ function profileCard(id) {
   setTimeout(() => { s.classList.add('hide'); setTimeout(() => s.remove(), 400); }, 1000);
 })();
 // Versão do app (fim da tela Perfil). Atualizada sozinha a cada commit que mexe neste arquivo (hook .git/hooks/pre-commit).
-const APP_VERSION = 99, APP_DATE = '2026-12-04';
+const APP_VERSION = 100, APP_DATE = '2026-12-04';
 let currentLang = 'es', currentLangName = 'Spanish', currentLocale = 'es-ES';
 // Teste de nível: uma pergunta que pede o nome (6 idiomas) perde essa frase; sem outra pergunta, fica "De onde você é?".
 const NAME_Q = /what'?s your name|what is your name|c[oó]mo te llamas|c[oó]mo se llama|cu[aá]l es tu nombre|comment tu t[’']?\s?appelles|comment vous vous appelez|comment vous appelez|comment t[’']?appelles[- ]tu|tu t[’']appelles comment|quel est ton (?:pr[ée])?nom|come ti chiami|come si chiama|qual [eè] il tuo nome|wie hei(?:ß|ss)t du|wie hei(?:ß|ss)en sie|wie ist dein name|como (?:voc[eê] )?se chama|como te chamas|qual [eé] (?:o )?(?:seu|teu) nome/i;
@@ -3863,7 +3863,7 @@ function startRecording() {
 // Fala pendente de confirmação (C3): só vai para a Lia quando a aluna toca em ➤.
 let pendingSend = null;
 function showSendConfirm(text) {
-  document.getElementById('sc-text').textContent = text;
+  document.getElementById('sc-text').value = text; // editável: a aluna corrige antes de enviar
   document.getElementById('send-confirm').classList.add('show');
   setStatus('gold', t('sc_status'));
   updateBusyUI();
@@ -3872,8 +3872,12 @@ function hideSendConfirm() { document.getElementById('send-confirm').classList.r
 function confirmSend() {
   const p = pendingSend; pendingSend = null; hideSendConfirm();
   if (!p) return;
-  slog('enviada à Lia (confirmada): «' + p.text + '»');
-  handleUserSpeech(p.text, p.segs);
+  const typed = document.getElementById('sc-text').value.trim(); // o texto corrigido é o que se envia
+  if (!typed) { slog('fala vazia depois da correção: nada enviado'); setStatus('ready', t('st_ready')); return; }
+  const edited = typed !== String(p.text).trim();
+  if (edited) slog('transcrição corrigida pela aluna antes de enviar');
+  slog('enviada à Lia (confirmada): «' + typed + '»');
+  handleUserSpeech(typed, edited ? null : p.segs); // corrigida: sem as partes originais do microfone
 }
 function discardPending() {
   if (!pendingSend) return;
@@ -4739,10 +4743,44 @@ function lzWordsClose(a, b) {
   }
   return d[n][m] <= (Math.max(n, m) >= 3 ? 1 : 0);
 }
+// Números 0–20 por idioma (palavras já sem acentos). Lição 6 e dados de telefone: a sequência de números é comparada, não o texto cru.
+const LZ_NUMS = {
+  fr: { zero: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20 },
+  es: { cero: 0, uno: 1, una: 1, un: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20 },
+  pt: { zero: 0, um: 1, uma: 1, dois: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezesseis: 16, dezasseis: 16, dezessete: 17, dezassete: 17, dezoito: 18, dezenove: 19, dezanove: 19, vinte: 20 },
+  en: { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 },
+  it: { zero: 0, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19, venti: 20 },
+  de: { null: 0, eins: 1, ein: 1, zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwolf: 12, dreizehn: 13, vierzehn: 14, funfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20 }
+};
+// Números compostos que o reconhecedor separa em duas palavras ("dix sept" → 17).
+const LZ_NUM_COMP = { fr: { 'dix sept': 17, 'dix huit': 18, 'dix neuf': 19 } };
+// Sequência de números de um texto: "zéro un deux", "0 1 2" e "012" dão "012". null se houver qualquer palavra que não seja número.
+function lzNumKey(text, lang) {
+  const tab = LZ_NUMS[lang || currentLang] || {}, comp = LZ_NUM_COMP[lang || currentLang] || {};
+  const w = lzWords(text); if (!w.length) return null;
+  let out = '';
+  for (let i = 0; i < w.length; i++) {
+    const two = i + 1 < w.length ? w[i] + ' ' + w[i + 1] : '';
+    if (two && comp[two] !== undefined) { out += String(comp[two]); i++; continue; }
+    const tk = w[i];
+    if (/^\d+$/.test(tk)) out += tk;
+    else if (tab[tk] !== undefined) out += String(tab[tk]);
+    else return null;
+  }
+  return out;
+}
+// Mesma sequência de números (e a frase esperada é só números): aceita.
+function lzNumEq(text, expected) {
+  const a = lzNumKey(text), b = lzNumKey(expected);
+  return !!a && !!b && a === b;
+}
 function lzMatch(text, expected) { return lzMatchInfo(text, expected).ok; }
 // Resultado da comparação: { ok } e, nas frases com "…" cujo resto bate, slot = 'missing' (sem dado) ou 'bad' (palavras
 // que não se parecem com o dado: provável erro do microfone).
 function lzMatchInfo(text, expected) {
+  // Frase de números (esperada e falada só com números): a sequência tem de ser igual, sem tolerância para número faltando ou trocado.
+  const nk = lzNumKey(expected), tk = lzNumKey(text);
+  if (nk && tk) return { ok: nk === tk, slot: null };
   const v = lzForms(expected), forms = v ? [v.a, v.b] : [String(expected || '')];
   const u = lzWords(text); let slot = null;
   for (const f of forms) {
@@ -4809,19 +4847,13 @@ function lzOverlap(text, expected) {
 function lzLiaEcho(text, expected, scene) {
   if (lzCueEcho(text)) return true;
   const u = lzWords(text); if (!u.length || lzMatch(text, expected)) return false;
-  // Na mini-conversa: um pedaço da fala da Lia ("entra pure"), com palavras que não são da resposta esperada.
-  if (scene && u.length >= 2) { const sw = new Set(lzWords(scene)), ew = new Set(lzWords(expected)); if (u.every(w => sw.has(w)) && u.some(w => !ew.has(w))) return true; }
   const last = [...chatHistory].reverse().find(m => m.role === 'assistant');
   const lines = String((last && last.content) || '').split('\n')
     .filter(l => !/^\s*\[(nat|ins|fala|img|lbl|est|pausa|pn|pa)\]/i.test(l) && !/^\s*\[ver\]\s*🗣/u.test(l))
     .map(l => l.replace(/^\s*\[(alvo|voz|ver|devagar)\]\s*/i, '').replace(/\([^)]*\)/g, ' '));
   lines.push(tgt('correct'), repShort());
-  return lines.some(l => {
-    const w = lzWords(l); if (w.length < 2 && !(w.length === 1 && u.length === 1)) return false;
-    if (w.join(' ') === u.join(' ')) return true;
-    const us = new Set(u), hit = w.filter(x => us.has(x)).length;
-    return w.length >= 2 && hit / w.length >= 0.8 && u.length <= w.length + 2;
-  });
+  // Aviso "Essa foi a fala da Lia" só quando a transcrição é a fala da Lia (igual, depois de normalizar).
+  return lines.some(l => { const w = lzWords(l); return w.length > 0 && w.join(' ') === u.join(' '); });
 }
 // Frase citada nas respostas e correções, sem rótulos dentro de «»: «Enchanté !» (ou «Enchantée !», se você é mulher).
 function lzQ(s) { const v = lzForms(s); return v ? `«${v.a}» ${t('var_or_f', { b: v.b })}` : `«${String(s || '')}»`; }
